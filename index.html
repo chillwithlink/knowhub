@@ -6,165 +6,151 @@
   <title>KnowHub Studio — Học Tập & Quản Lý Tri Thức</title>
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & THEME VARIABLES (LIGHT / DARK)
+       1. DESIGN TOKENS & THEME VARIABLES
        ========================================================================== */
     :root {
-      --bg-app: #f4f6f9;
-      --bg-sidebar: #ffffff;
+      --bg-app: #f1f5f9;
       --bg-surface: #ffffff;
       --bg-surface-alt: #f8fafc;
-      --bg-hover: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
 
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --text-inverse: #ffffff;
-
       --primary: #4f46e5;
       --primary-hover: #4338ca;
-      --primary-soft: rgba(79, 70, 229, 0.1);
-
+      --primary-soft: rgba(79, 70, 229, 0.12);
       --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.12);
+      --success-soft: rgba(16, 185, 129, 0.14);
       --warning: #f59e0b;
       --warning-soft: rgba(245, 158, 11, 0.14);
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.12);
       --info: #0ea5e9;
-      --info-soft: rgba(14, 165, 233, 0.12);
-
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
-      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+      --info-soft: rgba(14, 165, 233, 0.14);
 
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --sidebar-w: 260px;
-      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --transition: 0.18s ease;
     }
 
     [data-theme="dark"] {
       --bg-app: #0b1120;
-      --bg-sidebar: #111827;
-      --bg-surface: #1e293b;
-      --bg-surface-alt: #0f172a;
-      --bg-hover: #263348;
-      --border: #334155;
-      --border-strong: #475569;
-
-      --text-main: #f1f5f9;
+      --bg-surface: #111827;
+      --bg-surface-alt: #1e293b;
+      --bg-hover: #334155;
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --text-inverse: #ffffff;
+      --border: #1e293b;
+      --border-strong: #334155;
 
       --primary: #6366f1;
       --primary-hover: #818cf8;
       --primary-soft: rgba(99, 102, 241, 0.18);
+      --success-soft: rgba(16, 185, 129, 0.18);
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --info-soft: rgba(14, 165, 233, 0.18);
 
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
 
     /* ==========================================================================
-       2. RESET & BASE STYLES
+       2. BASE RESET & TYPOGRAPHY
        ========================================================================== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      height: 100%;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    html, body { height: 100%; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg-app);
       color: var(--text-main);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-    button, input, textarea, select {
-      font-family: inherit;
-      font-size: 0.925rem;
-      color: inherit;
-    }
-    button { cursor: pointer; border: none; background: none; }
-    a { color: var(--primary); text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
 
     /* ==========================================================================
-       3. LAYOUT: SIDEBAR & MAIN
+       3. APP SHELL, SIDEBAR & TOPBAR
        ========================================================================== */
     .app-shell {
       display: flex;
       height: 100vh;
       overflow: hidden;
     }
-
     .sidebar {
-      width: var(--sidebar-w);
-      background: var(--bg-sidebar);
+      width: 260px;
+      background: var(--bg-surface);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
-      transition: transform var(--transition);
       z-index: 40;
+      transition: transform 0.25s ease;
     }
-
     .brand {
-      padding: 20px;
       display: flex;
       align-items: center;
       gap: 12px;
+      padding: 20px 18px;
       border-bottom: 1px solid var(--border);
     }
     .brand-logo {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--primary), #8b5cf6);
-      display: grid;
-      place-items: center;
       color: #fff;
       font-weight: 800;
-      font-size: 1.1rem;
-      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
-    .brand-title { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 0.72rem; color: var(--text-muted); }
+    .brand-title { font-weight: 800; font-size: 1rem; line-height: 1.2; }
+    .brand-sub { font-size: 0.74rem; color: var(--text-muted); }
 
     .nav-list {
-      padding: 16px 12px;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
       flex: 1;
+      overflow-y: auto;
     }
     .nav-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      color: var(--text-muted);
-      font-weight: 500;
-      transition: all var(--transition);
-      text-align: left;
+      gap: 10px;
       width: 100%;
-    }
-    .nav-item:hover { background: var(--bg-hover); color: var(--text-main); }
-    .nav-item.active {
-      background: var(--primary-soft);
-      color: var(--primary);
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
       font-weight: 600;
+      font-size: 0.9rem;
+      text-align: left;
+      transition: all var(--transition);
     }
-    .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .nav-item:hover { background: var(--bg-surface-alt); color: var(--text-main); }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary); }
     .nav-badge {
       margin-left: auto;
-      background: var(--primary);
+      background: var(--danger);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
     }
-
     .sidebar-footer {
       padding: 14px 16px;
       border-top: 1px solid var(--border);
@@ -181,27 +167,35 @@
       min-width: 0;
       overflow: hidden;
     }
-
     .topbar {
-      height: 60px;
+      height: 64px;
+      padding: 0 20px;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 24px;
+      gap: 12px;
       flex-shrink: 0;
     }
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .mobile-menu-btn {
       display: none;
-      padding: 8px;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
       border-radius: var(--radius-sm);
-      color: var(--text-main);
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
     }
-    .mobile-menu-btn:hover { background: var(--bg-hover); }
-    .page-title { font-size: 1.15rem; font-weight: 700; }
-
+    .page-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .view-container {
       flex: 1;
       overflow-y: auto;
@@ -210,13 +204,15 @@
     .view-container.no-padding {
       padding: 0;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
 
     /* ==========================================================================
-       4. UI COMPONENTS (CARDS, BUTTONS, INPUTS, MODALS, TOASTS)
+       4. SHARED COMPONENTS (CARDS, GRID, BUTTONS, FORMS, BADGES)
        ========================================================================== */
+    .grid { display: grid; gap: 18px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -228,68 +224,46 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
-    .card-title { font-size: 1.05rem; font-weight: 700; }
+    .card-title { font-size: 1.02rem; font-weight: 700; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 9px 16px;
+      gap: 6px;
+      padding: 9px 15px;
       border-radius: var(--radius-sm);
-      font-weight: 600;
+      border: 1px solid transparent;
       font-size: 0.875rem;
+      font-weight: 600;
       transition: all var(--transition);
       white-space: nowrap;
     }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-icon { width: 32px; height: 32px; padding: 0; border-radius: var(--radius-sm); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
-    .btn-secondary { background: var(--bg-surface-alt); border: 1px solid var(--border); color: var(--text-main); }
-    .btn-secondary:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--border-strong); }
+    .btn-secondary { background: var(--bg-surface-alt); border-color: var(--border); color: var(--text-main); }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-hover); }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-success:hover:not(:disabled) { filter: brightness(0.92); }
-    .btn-danger { background: var(--danger-soft); color: var(--danger); }
-    .btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
-    .btn-ghost { color: var(--text-muted); padding: 7px 10px; }
-    .btn-ghost:hover:not(:disabled) { background: var(--bg-hover); color: var(--text-main); }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
-    .btn-icon { padding: 8px; border-radius: var(--radius-sm); }
-
-    .input, .textarea, .select {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-surface-alt);
-      color: var(--text-main);
-      transition: border-color var(--transition);
-    }
-    .input:focus, .textarea:focus, .select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-    }
-    .textarea { resize: vertical; min-height: 76px; }
-    .form-group { margin-bottom: 14px; }
-    .form-label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
-
-    .grid { display: grid; gap: 18px; }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .btn-success:hover:not(:disabled) { filter: brightness(0.95); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { filter: brightness(0.92); }
+    .btn-ghost { background: transparent; color: var(--text-muted); }
+    .btn-ghost:hover:not(:disabled) { background: var(--bg-surface-alt); color: var(--text-main); }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
     }
     .badge-primary { background: var(--primary-soft); color: var(--primary); }
     .badge-success { background: var(--success-soft); color: var(--success); }
@@ -297,8 +271,23 @@
     .badge-danger { background: var(--danger-soft); color: var(--danger); }
     .badge-info { background: var(--info-soft); color: var(--info); }
 
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-alt);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--primary); }
+    .textarea { min-height: 78px; resize: vertical; }
+
     /* ==========================================================================
-       5. DASHBOARD & ROADMAP
+       5. DASHBOARD & EMPTY STATES
        ========================================================================== */
     .stat-card {
       display: flex;
@@ -316,29 +305,48 @@
     .stat-val { font-size: 1.65rem; font-weight: 800; line-height: 1.2; }
     .stat-label { font-size: 0.82rem; color: var(--text-muted); }
 
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-      margin-top: 12px;
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      margin: 24px auto;
     }
-    .roadmap-step {
-      position: relative;
-      padding: 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface-alt);
-      border: 1px solid var(--border);
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      line-height: 1;
     }
-    .roadmap-phase {
-      font-size: 0.72rem;
+    .empty-state-title {
+      font-size: 1.15rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .roadmap-title { font-weight: 700; margin-bottom: 6px; font-size: 0.96rem; }
-    .roadmap-desc { font-size: 0.83rem; color: var(--text-muted); }
+    .empty-state-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .empty-state-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .danger-zone {
+      border: 1px solid var(--danger);
+      background: var(--danger-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
 
     /* ==========================================================================
        6. FLASHCARDS & 3D FLIP
@@ -662,7 +670,7 @@
       <nav class="nav-list">
         <button class="nav-item active" data-view="dashboard" onclick="UI.navigate('dashboard')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-          Tổng quan & Lộ trình
+          Tổng quan
         </button>
         <button class="nav-item" data-view="flashcards" onclick="UI.navigate('flashcards')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
@@ -694,7 +702,7 @@
           <button class="mobile-menu-btn" onclick="UI.toggleSidebar(true)" aria-label="Mở menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
           </button>
-          <h1 id="topbar-title" class="page-title">Tổng quan & Lộ trình</h1>
+          <h1 id="topbar-title" class="page-title">Tổng quan</h1>
         </div>
         <div id="topbar-actions" style="display:flex; gap:8px; align-items:center;"></div>
       </header>
@@ -724,142 +732,27 @@
 
   <script>
     /* ==========================================================================
-       MODULE 1: DATASTORE ENGINE (Offline Persistence & Seed Data)
+       MODULE 1: DATASTORE ENGINE (Offline Persistence - Zero Seed Data)
        ========================================================================== */
     const DataStore = (() => {
-      const STORAGE_KEY = 'knowhub_studio_data_v1';
+      const STORAGE_KEY = 'knowhub_studio_data_v2';
       const THEME_KEY = 'knowhub_studio_theme';
 
       const uid = (prefix = 'id') => `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
       const todayStr = () => new Date().toISOString().slice(0, 10);
 
+      // Không có dữ liệu mẫu ban đầu (Zero Seed Data)
       function getDefaultData() {
-        const now = Date.now();
         return {
           meta: {
-            streak: 3,
-            lastStudyDate: todayStr(),
-            totalReviews: 12
+            streak: 0,
+            lastStudyDate: null,
+            totalReviews: 0
           },
-          decks: [
-            {
-              id: 'deck_en_comm',
-              name: 'Tiếng Anh Công Việc & Giao Tiếp',
-              desc: 'Từ vựng cốt lõi dùng trong môi trường công nghệ và kinh doanh.',
-              cards: [
-                { id: uid('fc'), front: 'Collaborate', ipa: '/kəˈlæb.ə.reɪt/', back: 'Cộng tác, hợp tác', example: 'We collaborate closely with the design team to ship faster.', ef: 2.5, interval: 0, reps: 0, dueDate: now },
-                { id: uid('fc'), front: 'Implement', ipa: '/ˈɪm.plɪ.ment/', back: 'Triển khai, thực thi', example: 'They decided to implement the new spaced repetition algorithm.', ef: 2.5, interval: 0, reps: 0, dueDate: now },
-                { id: uid('fc'), front: 'Resilient', ipa: '/rɪˈzɪl.jənt/', back: 'Kiên cường, có khả năng phục hồi nhanh', example: 'A resilient system continues operating despite minor failures.', ef: 2.5, interval: 0, reps: 0, dueDate: now },
-                { id: uid('fc'), front: 'Optimize', ipa: '/ˈɒp.tɪ.maɪz/', back: 'Tối ưu hóa', example: 'Let us optimize the rendering loop for smooth 60fps performance.', ef: 2.5, interval: 0, reps: 0, dueDate: now },
-                { id: uid('fc'), front: 'Milestone', ipa: '/ˈmaɪl.stəʊn/', back: 'Cột mốc quan trọng', example: 'Launching version 1.0 was a major milestone for our team.', ef: 2.5, interval: 0, reps: 0, dueDate: now }
-              ]
-            },
-            {
-              id: 'deck_ielts',
-              name: 'Từ Vựng IELTS Academic',
-              desc: 'Các từ vựng học thuật thường gặp trong IELTS Reading & Writing.',
-              cards: [
-                { id: uid('fc'), front: 'Ubiquitous', ipa: '/juːˈbɪk.wɪ.təs/', back: 'Có mặt ở khắp mọi nơi', example: 'Smartphones have become ubiquitous in modern daily life.', ef: 2.5, interval: 0, reps: 0, dueDate: now },
-                { id: uid('fc'), front: 'Mitigate', ipa: '/ˈmɪt.ɪ.ɡeɪt/', back: 'Giảm nhẹ, làm dịu bớt', example: 'Strict policies are needed to mitigate climate change impacts.', ef: 2.5, interval: 0, reps: 0, dueDate: now },
-                { id: uid('fc'), front: 'Paradigm', ipa: '/ˈpær.ə.daɪm/', back: 'Mô hình, hệ chuẩn mực', example: 'Artificial intelligence is creating a new paradigm in education.', ef: 2.5, interval: 0, reps: 0, dueDate: now }
-              ]
-            }
-          ],
-          quizzes: [
-            {
-              id: 'quiz_en_1',
-              title: 'Tiếng Anh Tổng Hợp (Grammar & Vocab)',
-              desc: 'Kiểm tra nhanh kiến thức ngữ pháp và từ vựng tiếng Anh thông dụng.',
-              timeMinutes: 5,
-              questions: [
-                {
-                  id: uid('q'),
-                  text: 'She ____ in this company since 2021.',
-                  options: ['works', 'worked', 'has worked', 'is working'],
-                  correctIndex: 2,
-                  explanation: 'Dùng thì Hiện tại hoàn thành (has worked) vì có dấu hiệu "since 2021" diễn tả hành động bắt đầu trong quá khứ và kéo dài tới hiện tại.'
-                },
-                {
-                  id: uid('q'),
-                  text: 'Từ nào đồng nghĩa với "Mitigate"?',
-                  options: ['Alleviate', 'Aggravate', 'Ignore', 'Expand'],
-                  correctIndex: 0,
-                  explanation: '"Mitigate" và "Alleviate" đều mang nghĩa làm giảm nhẹ mức độ nghiêm trọng của một vấn đề.'
-                },
-                {
-                  id: uid('q'),
-                  text: 'If I ____ you, I would review flashcards every morning.',
-                  options: ['am', 'was', 'were', 'had been'],
-                  correctIndex: 2,
-                  explanation: 'Câu điều kiện loại 2 diễn tả giả định không có thật ở hiện tại, sử dụng "were" cho mọi ngôi.'
-                },
-                {
-                  id: uid('q'),
-                  text: 'The algorithm was designed ____ memory retention.',
-                  options: ['improving', 'to improve', 'improved', 'improve'],
-                  correctIndex: 1,
-                  explanation: 'Cấu trúc "be designed to + V-inf" diễn tả mục đích thiết kế của một hệ thống hoặc công cụ.'
-                }
-              ]
-            },
-            {
-              id: 'quiz_cs_1',
-              title: 'Khoa Học Máy Tính Cơ Bản',
-              desc: 'Cấu trúc dữ liệu, thuật toán và nguyên lý lập trình web.',
-              timeMinutes: 6,
-              questions: [
-                {
-                  id: uid('q'),
-                  text: 'Độ phức tạp thời gian trung bình của thuật toán tìm kiếm nhị phân (Binary Search) là bao nhiêu?',
-                  options: ['O(n)', 'O(log n)', 'O(n log n)', 'O(1)'],
-                  correctIndex: 1,
-                  explanation: 'Binary Search chia đôi không gian tìm kiếm sau mỗi bước nên độ phức tạp thời gian là O(log n).'
-                },
-                {
-                  id: uid('q'),
-                  text: 'Trong thuật toán Spaced Repetition SM-2, giá trị Easiness Factor (EF) tối thiểu là bao nhiêu?',
-                  options: ['1.0', '1.3', '2.0', '2.5'],
-                  correctIndex: 1,
-                  explanation: 'Thuật toán SuperMemo-2 quy định EF không bao giờ giảm xuống dưới 1.3 để tránh khoảng cách ôn tập bị co lại quá mức.'
-                },
-                {
-                  id: uid('q'),
-                  text: 'Cấu trúc dữ liệu nào hoạt động theo nguyên tắc LIFO (Last In, First Out)?',
-                  options: ['Queue (Hàng đợi)', 'Stack (Ngăn xếp)', 'Linked List', 'Hash Table'],
-                  correctIndex: 1,
-                  explanation: 'Stack (Ngăn xếp) cho phép phần tử vào sau cùng sẽ được lấy ra đầu tiên (LIFO), thường dùng cho tính năng Undo/Redo.'
-                },
-                {
-                  id: uid('q'),
-                  text: 'Trong đồ họa SVG, lệnh đường cong nào dùng để vẽ đường cong Cubic Bézier?',
-                  options: ['L (LineTo)', 'Q (Quadratic)', 'C (CurveTo)', 'A (Arc)'],
-                  correctIndex: 2,
-                  explanation: 'Lệnh "C x1 y1, x2 y2, x y" trong thẻ <path> của SVG dùng để vẽ đường cong Cubic Bézier với 2 điểm điều khiển.'
-                }
-              ]
-            }
-          ],
-          quizHistory: [
-            { id: uid('qh'), quizId: 'quiz_cs_1', quizTitle: 'Khoa Học Máy Tính Cơ Bản', score10: 7.5, percent: 75, correct: 3, total: 4, date: Date.now() - 86400000 }
-          ],
-          mindmaps: [
-            {
-              id: 'mm_default',
-              title: 'Hệ Thống Học Tập Hiệu Quả',
-              nodes: [
-                { id: 'n_root', text: 'Học Tập Hiệu Quả', x: 0, y: 0, parentId: null, color: '#4f46e5' },
-                { id: 'n_1', text: 'Spaced Repetition', x: 260, y: -120, parentId: 'n_root', color: '#10b981' },
-                { id: 'n_1_1', text: 'Thuật toán SM-2', x: 500, y: -170, parentId: 'n_1', color: '#059669' },
-                { id: 'n_1_2', text: 'Ôn đúng điểm quên', x: 500, y: -70, parentId: 'n_1', color: '#059669' },
-                { id: 'n_2', text: 'Active Recall', x: 260, y: 120, parentId: 'n_root', color: '#f59e0b' },
-                { id: 'n_2_1', text: 'Làm Quiz kiểm tra', x: 500, y: 80, parentId: 'n_2', color: '#d97706' },
-                { id: 'n_2_2', text: 'Giải thích lại bằng lời', x: 500, y: 170, parentId: 'n_2', color: '#d97706' },
-                { id: 'n_3', text: 'Tư Duy Hệ Thống', x: -260, y: 0, parentId: 'n_root', color: '#0ea5e9' },
-                { id: 'n_3_1', text: 'Vẽ Mind Map', x: -500, y: -60, parentId: 'n_3', color: '#0284c7' },
-                { id: 'n_3_2', text: 'Kết nối ý tưởng', x: -500, y: 60, parentId: 'n_3', color: '#0284c7' }
-              ]
-            }
-          ]
+          decks: [],
+          quizzes: [],
+          quizHistory: [],
+          mindmaps: []
         };
       }
 
@@ -873,6 +766,8 @@
           if (!parsed || !Array.isArray(parsed.decks) || !Array.isArray(parsed.quizzes) || !Array.isArray(parsed.mindmaps)) {
             return getDefaultData();
           }
+          if (!Array.isArray(parsed.quizHistory)) parsed.quizHistory = [];
+          if (!parsed.meta) parsed.meta = { streak: 0, lastStudyDate: null, totalReviews: 0 };
           return parsed;
         } catch (e) {
           console.error('Lỗi đọc localStorage:', e);
@@ -888,10 +783,23 @@
         }
       }
 
+      function resetAllData() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          state = getDefaultData();
+          save();
+        } catch (e) {
+          UI.toast('Lỗi khi đặt lại dữ liệu!', 'danger');
+        }
+      }
+
       function recordStudyActivity() {
         const today = todayStr();
         const last = state.meta.lastStudyDate;
-        if (last !== today) {
+        if (!last) {
+          state.meta.streak = 1;
+          state.meta.lastStudyDate = today;
+        } else if (last !== today) {
           const diffDays = Math.round((new Date(today) - new Date(last)) / 86400000);
           state.meta.streak = diffDays === 1 ? (state.meta.streak || 0) + 1 : 1;
           state.meta.lastStudyDate = today;
@@ -916,9 +824,11 @@
         reader.onload = (e) => {
           try {
             const parsed = JSON.parse(e.target.result);
-            if (!parsed.decks || !parsed.quizzes || !parsed.mindmaps) {
+            if (!parsed || !Array.isArray(parsed.decks) || !Array.isArray(parsed.quizzes) || !Array.isArray(parsed.mindmaps)) {
               throw new Error('Cấu trúc file JSON không hợp lệ.');
             }
+            if (!Array.isArray(parsed.quizHistory)) parsed.quizHistory = [];
+            if (!parsed.meta) parsed.meta = { streak: 0, lastStudyDate: null, totalReviews: 0 };
             state = parsed;
             save();
             UI.toast('Khôi phục dữ liệu thành công!', 'success');
@@ -934,6 +844,7 @@
       return {
         getState: () => state,
         save,
+        resetAllData,
         uid,
         recordStudyActivity,
         exportAllJSON,
@@ -944,7 +855,285 @@
     })();
 
     /* ==========================================================================
-       MODULE 2: SM-2 ALGORITHM ENGINE (SuperMemo-2 Spaced Repetition)
+       MODULE 2: EDU CONTENT ENGINE (Curated Educational Banks & Auto-Generator)
+       ========================================================================== */
+    const EduContentEngine = (() => {
+      const FLASHCARD_SOURCES = {
+        oxford3000: {
+          name: 'Oxford 3000™ Core (CEFR B1–B2)',
+          short: 'Oxford 3000™',
+          desc: 'Từ vựng tiếng Anh cốt lõi được tuyển chọn bởi Oxford University Press.',
+          items: [
+            { front: 'Accurate', ipa: '/ˈæk.jər.ət/', back: 'Chính xác, đúng đắn', example: 'The report provides an accurate analysis of the market trends.' },
+            { front: 'Adapt', ipa: '/əˈdæpt/', back: 'Thích nghi, điều chỉnh', example: 'Successful learners adapt their study methods to new challenges.' },
+            { front: 'Ambition', ipa: '/æmˈbɪʃ.ən/', back: 'Hoài bão, tham vọng', example: 'Her main ambition is to become a leading software architect.' },
+            { front: 'Analyze', ipa: '/ˈæn.əl.aɪz/', back: 'Phân tích', example: 'Scientists analyze the data carefully before publishing results.' },
+            { front: 'Approach', ipa: '/əˈprəʊtʃ/', back: 'Cách tiếp cận, đến gần', example: 'We need a fresh approach to solving this complex problem.' },
+            { front: 'Assume', ipa: '/əˈsjuːm/', back: 'Giả định, cho rằng', example: 'Do not assume the answer without verifying the facts first.' },
+            { front: 'Capable', ipa: '/ˈkeɪ.pə.bəl/', back: 'Có năng lực, có khả năng', example: 'The new engine is capable of processing thousands of requests per second.' },
+            { front: 'Collaborate', ipa: '/kəˈlæb.ə.reɪt/', back: 'Cộng tác, hợp tác', example: 'Engineers and designers collaborate closely on every sprint.' },
+            { front: 'Consequence', ipa: '/ˈkɒn.sɪ.kwəns/', back: 'Hậu quả, kết quả', example: 'Every architectural decision has long-term consequences.' },
+            { front: 'Demonstrate', ipa: '/ˈdem.ən.streɪt/', back: 'Chứng minh, trình bày', example: 'The experiment clearly demonstrates the principle of conservation.' },
+            { front: 'Efficient', ipa: '/ɪˈfɪʃ.ənt/', back: 'Hiệu quả, tiết kiệm thời gian/nguồn lực', example: 'Spaced repetition is one of the most efficient ways to retain vocabulary.' },
+            { front: 'Evaluate', ipa: '/ɪˈvæl.ju.eɪt/', back: 'Đánh giá', example: 'Teachers evaluate student progress through regular quizzes.' },
+            { front: 'Flexible', ipa: '/ˈflek.sə.bəl/', back: 'Linh hoạt', example: 'A flexible schedule helps balance work and personal study.' },
+            { front: 'Maintain', ipa: '/meɪnˈteɪn/', back: 'Duy trì, bảo trì', example: 'It is important to maintain a daily study streak.' },
+            { front: 'Significant', ipa: '/sɪɡˈnɪf.ɪ.kənt/', back: 'Đáng kể, quan trọng', example: 'There has been a significant improvement in her reading speed.' }
+          ]
+        },
+        ielts: {
+          name: 'IELTS Academic (Cambridge / British Council - Band 7.0+)',
+          short: 'IELTS Academic',
+          desc: 'Từ vựng học thuật điểm cao cho kỳ thi IELTS Reading & Writing.',
+          items: [
+            { front: 'Ubiquitous', ipa: '/juːˈbɪk.wɪ.təs/', back: 'Có mặt ở khắp mọi nơi', example: 'Digital devices have become ubiquitous in modern classrooms.' },
+            { front: 'Mitigate', ipa: '/ˈmɪt.ɪ.ɡeɪt/', back: 'Giảm nhẹ, làm dịu bớt', example: 'Governments must take action to mitigate the effects of climate change.' },
+            { front: 'Alleviate', ipa: '/əˈliː.vi.eɪt/', back: 'Làm giảm bớt (khó khăn, đau đớn)', example: 'Public transit investments can alleviate urban traffic congestion.' },
+            { front: 'Exacerbate', ipa: '/ɪɡˈzæs.ə.beɪt/', back: 'Làm trầm trọng thêm', example: 'Ignoring the root cause will only exacerbate the crisis.' },
+            { front: 'Proliferate', ipa: '/prəˈlɪf.ər.eɪt/', back: 'Gia tăng nhanh chóng, sinh sôi', example: 'Online learning platforms have proliferated over the past decade.' },
+            { front: 'Disparity', ipa: '/dɪˈspær.ə.ti/', back: 'Sự chênh lệch, bất bình đẳng', example: 'Policies aim to reduce the economic disparity between regions.' },
+            { front: 'Incentive', ipa: '/ɪnˈsen.tɪv/', back: 'Động lực, sự khích lệ', example: 'Tax reductions provide a strong incentive for renewable energy adoption.' },
+            { front: 'Inevitable', ipa: '/ɪˈnev.ɪ.tə.bəl/', back: 'Không thể tránh khỏi', example: 'Technological transformation in education is inevitable.' },
+            { front: 'Pragmatic', ipa: '/præɡˈmæt.ɪk/', back: 'Thực tế, thực dụng', example: 'The committee adopted a pragmatic approach to budget allocation.' },
+            { front: 'Resilient', ipa: '/rɪˈzɪl.jənt/', back: 'Kiên cường, có sức chống chịu tốt', example: 'Resilient ecosystems recover faster from environmental shocks.' },
+            { front: 'Scrutinize', ipa: '/ˈskruː.tɪ.naɪz/', back: 'Xem xét kỹ lưỡng, thẩm tra', example: 'Reviewers scrutinize every claim in an academic paper.' },
+            { front: 'Substantial', ipa: '/səbˈstæn.ʃəl/', back: 'Đáng kể, lớn lao', example: 'A substantial portion of the funding goes to scientific research.' },
+            { front: 'Sustainable', ipa: '/səˈsteɪ.nə.bəl/', back: 'Bền vững', example: 'Sustainable agriculture protects soil fertility for future generations.' },
+            { front: 'Unprecedented', ipa: '/ʌnˈpres.ɪ.den.tɪd/', back: 'Chưa từng có tiền lệ', example: 'Artificial intelligence is advancing at an unprecedented pace.' },
+            { front: 'Viable', ipa: '/ˈvaɪ.ə.bəl/', back: 'Khả thi, có thể thực hiện được', example: 'Solar power has become an economically viable alternative to coal.' }
+          ]
+        },
+        awl: {
+          name: 'Academic Word List (AWL - Victoria University / Coxhead)',
+          short: 'AWL (Coxhead)',
+          desc: 'Danh sách 570 họ từ học thuật tiêu chuẩn quốc tế của Averil Coxhead.',
+          items: [
+            { front: 'Paradigm', ipa: '/ˈpær.ə.daɪm/', back: 'Mô hình, hệ chuẩn mực', example: 'Open-source software created a new paradigm in collaboration.' },
+            { front: 'Hypothesis', ipa: '/haɪˈpɒθ.ə.sɪs/', back: 'Giả thuyết khoa học', example: 'The researchers tested their hypothesis through controlled trials.' },
+            { front: 'Empirical', ipa: '/ɪmˈpɪr.ɪ.kəl/', back: 'Thuộc về thực nghiệm', example: 'The theory is supported by strong empirical evidence.' },
+            { front: 'Methodology', ipa: '/ˌmeθ.əˈdɒl.ə.dʒi/', back: 'Phương pháp luận', example: 'The paper clearly outlines the research methodology used.' },
+            { front: 'Correlation', ipa: '/ˌkɒr.əˈleɪ.ʃən/', back: 'Sự tương quan', example: 'There is a positive correlation between active recall and exam scores.' },
+            { front: 'Coherent', ipa: '/kəʊˈhɪə.rənt/', back: 'Mạch lạc, chặt chẽ', example: 'A mind map helps organize thoughts into a coherent structure.' },
+            { front: 'Synthesize', ipa: '/ˈsɪn.θə.saɪz/', back: 'Tổng hợp', example: 'Students must synthesize findings from multiple scholarly sources.' },
+            { front: 'Framework', ipa: '/ˈfreɪm.wɜːk/', back: 'Khung lý thuyết, nền tảng', example: 'This conceptual framework guides our curriculum design.' },
+            { front: 'Attribute', ipa: '/əˈtrɪb.juːt/', back: 'Quy cho; thuộc tính', example: 'Experts attribute the success to consistent daily practice.' },
+            { front: 'Criterion', ipa: '/kraɪˈtɪə.ri.ən/', back: 'Tiêu chí (số nhiều: criteria)', example: 'Clarity is the primary criterion for evaluating technical writing.' },
+            { front: 'Derive', ipa: '/dɪˈraɪv/', back: 'Bắt nguồn từ, rút ra', example: 'Many English scientific terms derive from Greek and Latin roots.' },
+            { front: 'Implication', ipa: '/ˌɪm.plɪˈkeɪ.ʃən/', back: 'Hàm ý, hệ quả', example: 'The discovery has profound implications for cognitive psychology.' },
+            { front: 'Inherent', ipa: '/ɪnˈher.ənt/', back: 'Vốn có, cố hữu', example: 'Every complex system carries inherent risks.' },
+            { front: 'Phenomenon', ipa: '/fəˈnɒm.ɪ.nən/', back: 'Hiện tượng', example: 'The forgetting curve is a well-documented cognitive phenomenon.' },
+            { front: 'Validate', ipa: '/ˈvæl.ɪ.deɪt/', back: 'Xác thực, kiểm chứng', example: 'Independent labs were able to validate the initial findings.' }
+          ]
+        },
+        business: {
+          name: 'Business & Technology English (Cambridge Business / MIT OCW)',
+          short: 'Business & Tech',
+          desc: 'Từ vựng chuyên ngành quản trị, sản phẩm và công nghệ hiện đại.',
+          items: [
+            { front: 'Implement', ipa: '/ˈɪm.plɪ.ment/', back: 'Triển khai, thực thi', example: 'We plan to implement the SM-2 algorithm in the next release.' },
+            { front: 'Optimize', ipa: '/ˈɒp.tɪ.maɪz/', back: 'Tối ưu hóa', example: 'Engineers optimize database queries to reduce latency.' },
+            { front: 'Scalable', ipa: '/ˈskeɪ.lə.bəl/', back: 'Có khả năng mở rộng', example: 'A scalable architecture handles growth without major rewrites.' },
+            { front: 'Stakeholder', ipa: '/ˈsteɪkˌhəʊl.dər/', back: 'Bên liên quan', example: 'Key stakeholders approved the product roadmap yesterday.' },
+            { front: 'Milestone', ipa: '/ˈmaɪl.stəʊn/', back: 'Cột mốc quan trọng', example: 'Reaching ten thousand active learners was a huge milestone.' },
+            { front: 'Deliverable', ipa: '/dɪˈlɪv.ər.ə.bəl/', back: 'Sản phẩm bàn giao', example: 'Each phase of the project has clearly defined deliverables.' },
+            { front: 'Leverage', ipa: '/ˈliː.vər.ɪdʒ/', back: 'Tận dụng, đòn bẩy', example: 'Teams leverage browser storage for fast offline web apps.' },
+            { front: 'Iterate', ipa: '/ˈɪt.ə.reɪt/', back: 'Lặp lại để cải tiến', example: 'Great products iterate rapidly based on user feedback.' },
+            { front: 'Benchmark', ipa: '/ˈbentʃ.mɑːk/', back: 'Tiêu chuẩn đo lường, điểm chuẩn', example: 'Performance benchmarks confirmed a 40% speed increase.' },
+            { front: 'Streamline', ipa: '/ˈstriːm.laɪn/', back: 'Tinh gọn, hợp lý hóa', example: 'Automation helped streamline the onboarding workflow.' },
+            { front: 'Bottleneck', ipa: '/ˈbɒt.əl.nek/', back: 'Nút thắt cổ chai', example: 'Profiling tools quickly identified the rendering bottleneck.' },
+            { front: 'Deploy', ipa: '/dɪˈplɔɪ/', back: 'Triển khai lên hệ thống thực tế', example: 'The team will deploy the updated build after testing passes.' },
+            { front: 'Feasibility', ipa: '/ˌfiː.zəˈbɪl.ə.ti/', back: 'Tính khả thi', example: 'We conducted a technical feasibility study before starting.' },
+            { front: 'Synergy', ipa: '/ˈsɪn.ə.dʒi/', back: 'Sự cộng hưởng', example: 'Combining flashcards with mind maps creates strong learning synergy.' },
+            { front: 'ROI (Return on Investment)', ipa: '/ˌɑːr.əʊˈaɪ/', back: 'Tỷ suất hoàn vốn', example: 'Investing in employee training yields a high long-term ROI.' }
+          ]
+        }
+      };
+
+      const QUIZ_SOURCES = {
+        english: {
+          name: 'Tiếng Anh Học thuật & Ngữ pháp (Cambridge / Oxford English)',
+          short: 'Cambridge / Oxford',
+          questions: [
+            { difficulty: 'basic', text: 'She ____ in this research lab since 2022.', options: ['works', 'worked', 'has worked', 'is working'], correctIndex: 2, explanation: 'Dùng thì Hiện tại hoàn thành (has worked) với dấu hiệu "since 2022" để chỉ hành động bắt đầu trong quá khứ và kéo dài đến hiện tại.' },
+            { difficulty: 'basic', text: 'If I ____ you, I would practice active recall every day.', options: ['am', 'was', 'were', 'had been'], correctIndex: 2, explanation: 'Câu điều kiện loại 2 diễn tả giả định không có thật ở hiện tại, dùng "were" cho tất cả các ngôi.' },
+            { difficulty: 'basic', text: 'The software was designed ____ offline learning.', options: ['supporting', 'to support', 'supported', 'support'], correctIndex: 1, explanation: 'Cấu trúc "be designed to + V-inf" diễn tả mục đích thiết kế của một công cụ hoặc hệ thống.' },
+            { difficulty: 'medium', text: 'Từ nào đồng nghĩa gần nhất với "Mitigate"?', options: ['Alleviate', 'Aggravate', 'Ignore', 'Postpone'], correctIndex: 0, explanation: 'Cả "Mitigate" và "Alleviate" đều mang nghĩa làm giảm nhẹ mức độ nghiêm trọng của một vấn đề.' },
+            { difficulty: 'medium', text: 'Not only ____ the exam, but she also received a full scholarship.', options: ['she passed', 'did she pass', 'passed she', 'she did pass'], correctIndex: 1, explanation: 'Cấu trúc đảo ngữ với "Not only" đứng đầu câu: Not only + trợ động từ + S + V.' },
+            { difficulty: 'medium', text: 'Despite ____ heavily, the outdoor lecture continued as planned.', options: ['it rained', 'raining', 'of raining', 'rain'], correctIndex: 1, explanation: 'Sau giới từ "Despite" dùng danh từ hoặc V-ing (không dùng mệnh đề trực tiếp và không có "of").' },
+            { difficulty: 'medium', text: 'The committee recommended that every student ____ a study log.', options: ['keeps', 'kept', 'keep', 'keeping'], correctIndex: 2, explanation: 'Thức giả định (Subjunctive) sau "recommend that": S + V nguyên mẫu không "to" (keep).' },
+            { difficulty: 'advanced', text: 'Which sentence uses the word "Ubiquitous" correctly?', options: ['The rare bird is ubiquitous only in one small island.', 'Smartphones have become ubiquitous in modern society.', 'He felt ubiquitous after running the marathon.', 'Please ubiquitous the document before noon.'], correctIndex: 1, explanation: '"Ubiquitous" là tính từ mang nghĩa "có mặt ở khắp mọi nơi".' },
+            { difficulty: 'advanced', text: 'Had they known about the deadline earlier, they ____ the project on time.', options: ['will finish', 'would finish', 'would have finished', 'finished'], correctIndex: 2, explanation: 'Đảo ngữ câu điều kiện loại 3 (Had + S + V3/ed), mệnh đề chính dùng "would have + V3/ed".' },
+            { difficulty: 'advanced', text: 'The new findings ____ previous assumptions about memory consolidation.', options: ['corroborate', 'evaporate', 'procrastinate', 'fluctuate'], correctIndex: 0, explanation: '"Corroborate" (học thuật) mang nghĩa xác nhận, củng cố thêm bằng chứng cho một giả thuyết.' }
+          ]
+        },
+        cs: {
+          name: 'Khoa học Máy tính & Lập trình (Harvard CS50 / OpenStax CS / MDN)',
+          short: 'CS50 / OpenStax / MDN',
+          questions: [
+            { difficulty: 'basic', text: 'Cấu trúc dữ liệu nào hoạt động theo nguyên tắc LIFO (Last In, First Out)?', options: ['Queue (Hàng đợi)', 'Stack (Ngăn xếp)', 'Linked List', 'Hash Table'], correctIndex: 1, explanation: 'Stack (Ngăn xếp) cho phép phần tử vào sau cùng được lấy ra đầu tiên (LIFO), rất phổ biến trong cơ chế Undo/Redo và Call Stack.' },
+            { difficulty: 'basic', text: 'Trong HTML/JS, API nào cho phép lưu trữ dữ liệu cặp khóa-giá trị bền vững trên trình duyệt mà không hết hạn khi đóng tab?', options: ['sessionStorage', 'localStorage', 'Window.history', 'console.log'], correctIndex: 1, explanation: 'localStorage lưu trữ dữ liệu cục bộ không có thời gian hết hạn, khác với sessionStorage chỉ tồn tại trong phiên của tab.' },
+            { difficulty: 'basic', text: 'Độ phức tạp thời gian của thuật toán tìm kiếm nhị phân (Binary Search) trên mảng đã sắp xếp là bao nhiêu?', options: ['O(1)', 'O(log n)', 'O(n)', 'O(n² )'], correctIndex: 1, explanation: 'Binary Search chia đôi không gian tìm kiếm sau mỗi bước so sánh nên có độ phức tạp O(log n).' },
+            { difficulty: 'medium', text: 'Trong thuật toán Spaced Repetition SM-2, giá trị Easiness Factor (EF) tối thiểu là bao nhiêu?', options: ['1.0', '1.3', '2.0', '2.5'], correctIndex: 1, explanation: 'Thuật toán SuperMemo-2 quy định EF không bao giờ giảm xuống dưới 1.3 để tránh khoảng cách ôn tập bị co lại quá ngắn.' },
+            { difficulty: 'medium', text: 'Trong đồ họa SVG, lệnh đường cong nào dùng để vẽ đường cong Cubic Bézier?', options: ['L (LineTo)', 'Q (Quadratic)', 'C (CurveTo)', 'A (Arc)'], correctIndex: 2, explanation: 'Lệnh "C x1 y1, x2 y2, x y" trong thẻ <path> vẽ đường cong Cubic Bézier với 2 điểm điều khiển.' },
+            { difficulty: 'medium', text: 'Thuật toán sắp xếp nào có độ phức tạp trường hợp xấu nhất là O(n log n)?', options: ['Bubble Sort', 'Insertion Sort', 'Merge Sort', 'Selection Sort'], correctIndex: 2, explanation: 'Merge Sort sử dụng chiến lược chia để trị (Divide & Conquer) đảm bảo O(n log n) trong mọi trường hợp.' },
+            { difficulty: 'medium', text: 'Trong JavaScript, kết quả của `typeof null` là gì?', options: ['"null"', '"undefined"', '"object"', '"boolean"'], correctIndex: 2, explanation: 'Đây là một đặc điểm lịch sử từ phiên bản JavaScript đầu tiên (MDN): `typeof null === "object"`.' },
+            { difficulty: 'advanced', text: 'Để phát hiện chu trình (vòng lặp) trong đồ thị có hướng khi nối node Mind Map, thuật toán nào phù hợp nhất?', options: ['Binary Search', 'DFS (Depth-First Search)', 'Dijkstra', 'Bubble Sort'], correctIndex: 1, explanation: 'Duyệt theo chiều sâu (DFS) hoặc truy ngược chuỗi tổ tiên giúp kiểm tra nhanh xem node cha mới có phải hậu duệ của node con hay không.' },
+            { difficulty: 'advanced', text: 'Trong hệ thống web, kỹ thuật "Event Delegation" (Ủy quyền sự kiện) hoạt động dựa trên cơ chế nào của DOM?', options: ['Event Bubbling', 'CSS Grid', 'Web Workers', 'Shadow DOM'], correctIndex: 0, explanation: 'Event Bubbling cho phép sự kiện nổi lên phần tử cha, giúp gắn một listener duy nhất thay vì nhiều listener lên từng phần tử con.' },
+            { difficulty: 'advanced', text: 'Định lý CAP trong hệ thống phân tán phát biểu rằng hệ thống chỉ có thể đảm bảo tối đa 2 trong 3 thuộc tính nào?', options: ['CPU, API, Protocol', 'Consistency, Availability, Partition Tolerance', 'Cache, Auth, Persistence', 'Concurrency, Atomicity, Privacy'], correctIndex: 1, explanation: 'Định lý CAP (Brewer) gồm: Consistency (Nhất quán), Availability (Sẵn sàng), và Partition Tolerance (Chịu lỗi phân vùng).' }
+          ]
+        },
+        science: {
+          name: 'Khoa học Tự nhiên: Vật lý, Hóa học & Sinh học (OpenStax / Khan Academy)',
+          short: 'OpenStax / Khan Academy',
+          questions: [
+            { difficulty: 'basic', text: 'Bào quan nào được mệnh danh là "nhà máy năng lượng" của tế bào nhân thực?', options: ['Ribosome', 'Ti thể (Mitochondria)', 'Bộ máy Golgi', 'Lysosome'], correctIndex: 1, explanation: 'Ti thể thực hiện hô hấp tế bào để tổng hợp phần lớn phân tử ATP cung cấp năng lượng cho tế bào.' },
+            { difficulty: 'basic', text: 'Đơn vị đo lực trong hệ đo lường quốc tế SI là gì?', options: ['Joule (J)', 'Watt (W)', 'Newton (N)', 'Pascal (Pa)'], correctIndex: 2, explanation: 'Lực được đo bằng Newton (N), với 1 N = 1 kg·m/s² theo định luật II Newton (F = ma).' },
+            { difficulty: 'basic', text: 'Nguyên tố hóa học nào có số hiệu nguyên tử là 6 và là nền tảng của mọi hợp chất hữu cơ?', options: ['Oxy (O)', 'Nitơ (N)', 'Cacbon (C)', 'Hydro (H)'], correctIndex: 2, explanation: 'Cacbon (Z = 6) có khả năng tạo 4 liên kết cộng hóa trị bền vững, hình thành mạch cacbon đa dạng của sự sống.' },
+            { difficulty: 'medium', text: 'Theo định luật bảo toàn năng lượng, năng lượng không tự sinh ra và không tự mất đi mà chỉ:', options: ['Bị tiêu hủy thành nhiệt', 'Chuyển hóa từ dạng này sang dạng khác', 'Tăng dần theo thời gian', 'Giảm dần trong hệ kín'], correctIndex: 1, explanation: 'Định luật I Nhiệt động lực học khẳng định tổng năng lượng của một hệ cô lập luôn không đổi, chỉ chuyển hóa giữa các dạng.' },
+            { difficulty: 'medium', text: 'Quá trình tổng hợp mRNA từ mạch khuôn DNA trong tế bào gọi là gì?', options: ['Dịch mã (Translation)', 'Phiên mã (Transcription)', 'Nhân đôi (Replication)', 'Đột biến (Mutation)'], correctIndex: 1, explanation: 'Phiên mã (Transcription) sử dụng enzyme RNA polymerase để tạo ra phân tử mRNA từ mạch gốc DNA.' },
+            { difficulty: 'medium', text: 'Độ pH của một dung dịch trung tính ở 25°C là bao nhiêu?', options: ['0', '5', '7', '14'], correctIndex: 2, explanation: 'Ở 25°C, nước tinh khiết có nồng độ [H+] = 10⁻⁷ M nên pH = 7 (trung tính); <7 là axit, >7 là bazơ.' },
+            { difficulty: 'advanced', text: 'Hiệu ứng quang điện (Photoelectric Effect) do Albert Einstein giải thích đã chứng minh bản chất nào của ánh sáng?', options: ['Bản chất sóng thuần túy', 'Bản chất hạt (lượng tử photon)', 'Ánh sáng không mang năng lượng', 'Ánh sáng truyền nhanh hơn trong thủy tinh'], correctIndex: 1, explanation: 'Einstein giải thích ánh sáng gồm các lượng tử năng lượng (photon) với E = hf, đặt nền móng cho cơ học lượng tử.' },
+            { difficulty: 'advanced', text: 'Trong hóa học, phản ứng thu nhiệt (Endothermic) có biến thiên enthalpy (ΔH) như thế nào?', options: ['ΔH < 0', 'ΔH > 0', 'ΔH = 0', 'Không xác định'], correctIndex: 1, explanation: 'Phản ứng thu nhiệt hấp thụ năng lượng từ môi trường nên năng lượng sản phẩm lớn hơn chất phản ứng (ΔH > 0).' }
+          ]
+        },
+        math: {
+          name: 'Toán học & Tư duy Logic (Khan Academy)',
+          short: 'Khan Academy Math',
+          questions: [
+            { difficulty: 'basic', text: 'Tổng các góc trong của một tam giác phẳng (hình học Euclid) bằng bao nhiêu độ?', options: ['90°', '180°', '270°', '360°'], correctIndex: 1, explanation: 'Trong hình học Euclid, tổng ba góc trong của mọi tam giác luôn bằng 180°.' },
+            { difficulty: 'basic', text: 'Số nguyên tố chẵn duy nhất là số nào?', options: ['0', '2', '4', '6'], correctIndex: 1, explanation: 'Số 2 chỉ chia hết cho 1 và chính nó; mọi số chẵn lớn hơn 2 đều chia hết cho 2 nên là hợp số.' },
+            { difficulty: 'medium', text: 'Nếu tung một đồng xu cân đối 2 lần liên tiếp, xác suất để cả 2 lần đều ra mặt ngửa là bao nhiêu?', options: ['1/2', '1/3', '1/4', '3/4'], correctIndex: 2, explanation: 'Hai lần tung độc lập nhau nên P(Ngửa và Ngửa) = (1/2) × (1/2) = 1/4 (25%).' },
+            { difficulty: 'medium', text: 'Đạo hàm của hàm số f(x) = x³ + 2x theo biến x là gì?', options: ['3x² + 2', 'x² + 2', '3x³ + 2', '3x² + 2x'], correctIndex: 0, explanation: 'Áp dụng quy tắc lũy thừa (xⁿ)\' = n·xⁿ⁻¹: (x³)\' = 3x² và (2x)\' = 2.' },
+            { difficulty: 'medium', text: 'Trong logic mệnh đề, mệnh đề phủ định của "Mọi học sinh đều làm bài tập" là gì?', options: ['Không có học sinh nào làm bài tập', 'Có ít nhất một học sinh không làm bài tập', 'Một số học sinh làm bài tập', 'Mọi học sinh đều thích học'], correctIndex: 1, explanation: 'Phủ định của lượng từ với mọi (∀x, P(x)) là tồn tại (∃x, ¬P(x)): "Có ít nhất một học sinh không làm bài tập".' },
+            { difficulty: 'advanced', text: 'Giá trị của giới hạn lim (x → 0) của (sin x) / x bằng bao nhiêu?', options: ['0', '1', '∞', 'Không tồn tại'], correctIndex: 1, explanation: 'Đây là giới hạn lượng giác cơ bản trong Giải tích: lim(x→0) (sin x)/x = 1 (với x tính bằng radian).' },
+            { difficulty: 'advanced', text: 'Theo định lý Bayes, xác suất có điều kiện P(A|B) được tính bằng công thức nào?', options: ['P(A) + P(B)', 'P(B|A) · P(A) / P(B)', 'P(A) · P(B)', 'P(B|A) / P(A)'], correctIndex: 1, explanation: 'Định lý Bayes: P(A|B) = [P(B|A) · P(A)] / P(B), nền tảng của thống kê suy luận và học máy.' }
+          ]
+        },
+        general: {
+          name: 'Kiến thức Tổng quát & Lịch sử Thế giới (Britannica / UNESCO)',
+          short: 'Britannica / UNESCO',
+          questions: [
+            { difficulty: 'basic', text: 'Đại dương nào có diện tích lớn nhất trên Trái Đất?', options: ['Đại Tây Dương', 'Ấn Độ Dương', 'Thái Bình Dương', 'Bắc Băng Dương'], correctIndex: 2, explanation: 'Thái Bình Dương chiếm khoảng 1/3 tổng diện tích bề mặt Trái Đất, lớn hơn tổng diện tích tất cả các lục địa cộng lại.' },
+            { difficulty: 'basic', text: 'Phát minh máy in chữ rời bằng kim loại vào thế kỷ 15 tại châu Âu gắn liền với tên tuổi của ai?', options: ['Leonardo da Vinci', 'Johannes Gutenberg', 'Isaac Newton', 'Galileo Galilei'], correctIndex: 1, explanation: 'Johannes Gutenberg phát minh máy in chữ rời khoảng năm 1440, tạo ra cuộc cách mạng tri thức tại châu Âu.' },
+            { difficulty: 'medium', text: 'Tổ chức nào của Liên Hợp Quốc chuyên trách về Giáo dục, Khoa học và Văn hóa?', options: ['WHO', 'UNICEF', 'UNESCO', 'WTO'], correctIndex: 2, explanation: 'UNESCO (United Nations Educational, Scientific and Cultural Organization) thành lập năm 1945, trụ sở tại Paris.' },
+            { difficulty: 'medium', text: 'Đường cong lãng quên (Forgetting Curve) — nền tảng của phương pháp Spaced Repetition — do nhà tâm lý học nào nghiên cứu đầu tiên?', options: ['Sigmund Freud', 'Hermann Ebbinghaus', 'Ivan Pavlov', 'B.F. Skinner'], correctIndex: 1, explanation: 'Hermann Ebbinghaus (1885) đã thực nghiệm và mô tả tốc độ suy giảm trí nhớ theo thời gian nếu không được ôn tập.' },
+            { difficulty: 'medium', text: 'Con đường Tơ lụa (Silk Road) thời cổ đại kết nối trực tiếp hai khu vực lớn nào?', options: ['Châu Mỹ và Châu Phi', 'Đông Á và khu vực Địa Trung Hải / Châu Âu', 'Châu Úc và Nam Cực', 'Bắc Âu và Nam Mỹ'], correctIndex: 1, explanation: 'Con đường Tơ lụa là mạng lưới thương mại và giao lưu văn hóa nối liền Trung Quốc (Đông Á) với Trung Á, Trung Đông và Địa Trung Hải.' },
+            { difficulty: 'advanced', text: 'Hiệp ước nào năm 1987 được đánh giá là thành công nhất lịch sử môi trường toàn cầu trong việc bảo vệ tầng Ozone?', options: ['Nghị định thư Kyoto', 'Nghị định thư Montreal', 'Thỏa thuận Paris', 'Công ước Geneva'], correctIndex: 1, explanation: 'Nghị định thư Montreal (1987) đã loại bỏ dần các chất làm suy giảm tầng ozone (như CFC) trên toàn thế giới.' }
+          ]
+        }
+      };
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function generateFlashcardDeck(sourceKey, count, customTitle) {
+        let pool = [];
+        let sourceLabel = '';
+        let desc = '';
+
+        if (sourceKey === 'mixed') {
+          Object.values(FLASHCARD_SOURCES).forEach(src => {
+            src.items.forEach(item => pool.push({ ...item, source: src.short }));
+          });
+          sourceLabel = 'Tổng hợp (Oxford / IELTS / AWL / Business)';
+          desc = 'Bộ từ vựng chọn lọc tổng hợp từ nhiều nguồn học thuật uy tín.';
+        } else {
+          const src = FLASHCARD_SOURCES[sourceKey];
+          if (!src) return null;
+          pool = src.items.map(item => ({ ...item, source: src.short }));
+          sourceLabel = src.name;
+          desc = src.desc;
+        }
+
+        const picked = shuffleArray(pool).slice(0, Math.min(count, pool.length));
+        const now = Date.now();
+        const deck = {
+          id: DataStore.uid('deck'),
+          name: customTitle || `${sourceKey === 'mixed' ? 'Từ vựng Tổng hợp' : FLASHCARD_SOURCES[sourceKey].short} (${picked.length} từ)`,
+          desc,
+          source: sourceLabel,
+          cards: picked.map(item => ({
+            id: DataStore.uid('fc'),
+            front: item.front,
+            ipa: item.ipa,
+            back: item.back,
+            example: item.example,
+            source: item.source,
+            ef: 2.5,
+            interval: 0,
+            reps: 0,
+            dueDate: now
+          }))
+        };
+
+        DataStore.getState().decks.unshift(deck);
+        DataStore.save();
+        return deck;
+      }
+
+      function generateQuiz(categoryKey, difficulty, count, timeMinutes, customTitle) {
+        let pool = [];
+        let sourceLabel = '';
+
+        if (categoryKey === 'mixed') {
+          Object.values(QUIZ_SOURCES).forEach(src => {
+            src.questions.forEach(q => pool.push({ ...q, source: src.short }));
+          });
+          sourceLabel = 'Tổng hợp đa lĩnh vực (Cambridge / CS50 / Khan / Britannica)';
+        } else {
+          const src = QUIZ_SOURCES[categoryKey];
+          if (!src) return null;
+          pool = src.questions.map(q => ({ ...q, source: src.short }));
+          sourceLabel = src.name;
+        }
+
+        if (difficulty && difficulty !== 'all') {
+          const filtered = pool.filter(q => q.difficulty === difficulty);
+          if (filtered.length > 0) pool = filtered;
+        }
+
+        const picked = shuffleArray(pool).slice(0, Math.min(count, pool.length));
+        if (picked.length === 0) return null;
+
+        const diffMap = { all: 'Tổng hợp', basic: 'Cơ bản', medium: 'Trung bình', advanced: 'Nâng cao' };
+        const quiz = {
+          id: DataStore.uid('quiz'),
+          title: customTitle || `${categoryKey === 'mixed' ? 'Quiz Tổng hợp' : QUIZ_SOURCES[categoryKey].short} (${diffMap[difficulty] || 'Tổng hợp'})`,
+          desc: `Bộ đề tạo tự động từ nguồn: ${sourceLabel}.`,
+          source: sourceLabel,
+          timeMinutes: Math.max(1, timeMinutes || 5),
+          questions: picked.map(q => ({
+            id: DataStore.uid('q'),
+            text: q.text,
+            options: [...q.options],
+            correctIndex: q.correctIndex,
+            explanation: q.explanation,
+            difficulty: q.difficulty,
+            source: q.source
+          }))
+        };
+
+        DataStore.getState().quizzes.unshift(quiz);
+        DataStore.save();
+        return quiz;
+      }
+
+      return {
+        FLASHCARD_SOURCES,
+        QUIZ_SOURCES,
+        generateFlashcardDeck,
+        generateQuiz
+      };
+    })();
+
+    /* ==========================================================================
+       MODULE 3: SM-2 ALGORITHM ENGINE (SuperMemo-2 Spaced Repetition)
        ========================================================================== */
     const SM2Engine = (() => {
       const DAY_MS = 86400000;
@@ -1028,7 +1217,7 @@
     })();
 
     /* ==========================================================================
-       MODULE 3: QUIZ ENGINE (Builder, Runner, Grading & History)
+       MODULE 4: QUIZ ENGINE (Builder, Runner, Grading & History)
        ========================================================================== */
     const QuizEngine = (() => {
       let runner = null;
@@ -1040,7 +1229,21 @@
           UI.toast('Bộ câu hỏi chưa có câu hỏi nào!', 'warning');
           return;
         }
-        const questions = quiz.questions.map(q => ({ ...q }));
+        let questions = quiz.questions.map(q => {
+          if (!shuffle) return { ...q, options: [...q.options] };
+          // Trộn thứ tự đáp án và cập nhật lại correctIndex
+          const indexed = q.options.map((opt, idx) => ({ opt, isCorrect: idx === q.correctIndex }));
+          for (let i = indexed.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+          }
+          return {
+            ...q,
+            options: indexed.map(x => x.opt),
+            correctIndex: indexed.findIndex(x => x.isCorrect)
+          };
+        });
+
         if (shuffle) {
           for (let i = questions.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -1142,7 +1345,7 @@
     })();
 
     /* ==========================================================================
-       MODULE 4: MIND MAP GRAPH, INTERACTION & EXPORT ENGINE
+       MODULE 5: MIND MAP GRAPH, INTERACTION & EXPORT ENGINE
        ========================================================================== */
     const MindMapEngine = (() => {
       const COLORS = ['#4f46e5', '#10b981', '#f59e0b', '#0ea5e9', '#ec4899', '#8b5cf6', '#ef4444', '#64748b'];
@@ -1165,13 +1368,8 @@
       function getActiveMap() {
         const maps = DataStore.getState().mindmaps;
         if (!maps.length) {
-          const fresh = {
-            id: DataStore.uid('mm'),
-            title: 'Sơ đồ mới',
-            nodes: [{ id: 'n_root', text: 'Ý tưởng chính', x: 0, y: 0, parentId: null, color: '#4f46e5' }]
-          };
-          maps.push(fresh);
-          DataStore.save();
+          currentMapId = null;
+          return null;
         }
         let map = maps.find(m => m.id === currentMapId);
         if (!map) {
@@ -1181,16 +1379,42 @@
         return map;
       }
 
+      function deleteActiveMap() {
+        const active = getActiveMap();
+        if (!active) return;
+        const state = DataStore.getState();
+        state.mindmaps = state.mindmaps.filter(m => m.id !== active.id);
+        currentMapId = state.mindmaps.length ? state.mindmaps[0].id : null;
+        selectedNodeId = null;
+        connectMode = false;
+        connectSourceId = null;
+        undoStack = [];
+        redoStack = [];
+        DataStore.save();
+        UI.renderMindMapView();
+        UI.toast(`Đã xóa sơ đồ "${active.title}".`, 'info');
+      }
+
+      function renameActiveMap(newTitle) {
+        const active = getActiveMap();
+        if (!active || !newTitle.trim()) return;
+        active.title = newTitle.trim();
+        DataStore.save();
+        UI.renderMindMapView();
+        UI.toast('Đã đổi tên sơ đồ!', 'success');
+      }
+
       function pushHistory() {
         const map = getActiveMap();
+        if (!map) return;
         undoStack.push(JSON.stringify(map.nodes));
         if (undoStack.length > 40) undoStack.shift();
         redoStack = [];
       }
 
       function undo() {
-        if (!undoStack.length) return UI.toast('Không có thao tác để hoàn tác.', 'warning');
         const map = getActiveMap();
+        if (!map || !undoStack.length) return UI.toast('Không có thao tác để hoàn tác.', 'warning');
         redoStack.push(JSON.stringify(map.nodes));
         map.nodes = JSON.parse(undoStack.pop());
         DataStore.save();
@@ -1198,8 +1422,8 @@
       }
 
       function redo() {
-        if (!redoStack.length) return UI.toast('Không có thao tác để làm lại.', 'warning');
         const map = getActiveMap();
+        if (!map || !redoStack.length) return UI.toast('Không có thao tác để làm lại.', 'warning');
         undoStack.push(JSON.stringify(map.nodes));
         map.nodes = JSON.parse(redoStack.pop());
         DataStore.save();
@@ -1232,6 +1456,7 @@
 
       function addChildNode() {
         const map = getActiveMap();
+        if (!map) return;
         const parent = map.nodes.find(n => n.id === selectedNodeId) || map.nodes[0];
         if (!parent) return;
         pushHistory();
@@ -1255,6 +1480,7 @@
 
       function addSiblingNode() {
         const map = getActiveMap();
+        if (!map) return;
         const current = map.nodes.find(n => n.id === selectedNodeId);
         if (!current || !current.parentId) {
           return addChildNode();
@@ -1277,6 +1503,7 @@
 
       function deleteSelectedNode() {
         const map = getActiveMap();
+        if (!map) return;
         if (!selectedNodeId) return UI.toast('Hãy chọn một node để xóa.', 'warning');
         const node = map.nodes.find(n => n.id === selectedNodeId);
         if (!node) return;
@@ -1324,6 +1551,7 @@
       // Thuật toán Auto-Layout dạng cây cân đối 2 bên
       function autoLayout() {
         const map = getActiveMap();
+        if (!map) return;
         const root = map.nodes.find(n => !n.parentId) || map.nodes[0];
         if (!root) return;
         pushHistory();
@@ -1369,8 +1597,8 @@
 
       function fitView() {
         const wrap = document.getElementById('mm-canvas-wrap');
-        if (!wrap) return;
         const map = getActiveMap();
+        if (!wrap || !map || !map.nodes.length) return;
         if (!map.nodes.length) return;
         let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
         map.nodes.forEach(n => {
@@ -1417,8 +1645,8 @@
       function renderSVG() {
         const edgesG = document.getElementById('mm-edges');
         const nodesG = document.getElementById('mm-nodes');
-        if (!edgesG || !nodesG) return;
         const map = getActiveMap();
+        if (!edgesG || !nodesG || !map) return;
 
         // Render Cubic Bézier edges
         let edgesHTML = '';
@@ -1704,6 +1932,8 @@
         COLORS,
         getActiveMap,
         switchMap,
+        deleteActiveMap,
+        renameActiveMap,
         addChildNode,
         addSiblingNode,
         deleteSelectedNode,
@@ -1846,7 +2076,7 @@
         actionsEl.innerHTML = '';
 
         if (currentView === 'dashboard') {
-          titleEl.textContent = 'Tổng quan & Lộ trình';
+          titleEl.textContent = 'Tổng quan';
           renderDashboard(root, actionsEl);
         } else if (currentView === 'flashcards') {
           titleEl.textContent = 'Language Flashcards (SM-2)';
@@ -1862,14 +2092,15 @@
       }
 
       /* ------------------------------------------------------------------------
-         VIEW 1: DASHBOARD & ROADMAP
+         VIEW 1: TỔNG QUAN (DASHBOARD & QUẢN LÝ DỮ LIỆU CỤC BỘ)
          ------------------------------------------------------------------------ */
       function renderDashboard(root, actionsEl) {
         const state = DataStore.getState();
         const dueCount = SM2Engine.getTotalDueCount();
-        const avgQuiz = state.quizHistory.length
-          ? Math.round(state.quizHistory.reduce((s, h) => s + h.percent, 0) / state.quizHistory.length)
-          : 0;
+        const totalCards = state.decks.reduce((s, d) => s + d.cards.length, 0);
+        const avgScore10 = state.quizHistory.length
+          ? (state.quizHistory.reduce((s, h) => s + h.score10, 0) / state.quizHistory.length).toFixed(1)
+          : '0.0';
 
         actionsEl.innerHTML = `
           <button class="btn btn-secondary btn-sm" onclick="DataStore.exportAllJSON()">⬇ Sao lưu JSON</button>
@@ -1884,7 +2115,7 @@
               </div>
               <div>
                 <div class="stat-val">${dueCount}</div>
-                <div class="stat-label">Thẻ đến hạn ôn hôm nay</div>
+                <div class="stat-label">Thẻ đến hạn (${state.decks.length} bộ / ${totalCards} thẻ)</div>
               </div>
             </div>
             <div class="card stat-card">
@@ -1892,8 +2123,8 @@
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               </div>
               <div>
-                <div class="stat-val">${avgQuiz}%</div>
-                <div class="stat-label">Tỷ lệ đúng Quiz trung bình</div>
+                <div class="stat-val">${avgScore10}/10</div>
+                <div class="stat-label">Điểm TB Quiz (${state.quizHistory.length} lượt làm)</div>
               </div>
             </div>
             <div class="card stat-card">
@@ -1902,7 +2133,7 @@
               </div>
               <div>
                 <div class="stat-val">${state.mindmaps.length}</div>
-                <div class="stat-label">Mind Map đã tạo</div>
+                <div class="stat-label">Sơ đồ Mind Map</div>
               </div>
             </div>
             <div class="card stat-card">
@@ -1910,57 +2141,25 @@
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c.5 4.5-3 6.5-3 10a5 5 0 0 0 10 0c0-4.5-4-6-4-10-1 1.5-2 2.5-3 0z"/></svg>
               </div>
               <div>
-                <div class="stat-val">${state.meta.streak || 1} ngày</div>
+                <div class="stat-val">${state.meta.streak || 0} ngày</div>
                 <div class="stat-label">Chuỗi ngày học (Streak)</div>
               </div>
             </div>
           </div>
 
-          <div class="card" style="margin-bottom:22px;">
-            <div class="card-header">
-              <div>
-                <div class="card-title">Lộ trình 4 Giai đoạn Phát triển Hệ thống</div>
-                <div style="font-size:0.84rem; color:var(--text-muted)">Kiến trúc tách lớp thuần Vanilla JS chạy 100% offline.</div>
-              </div>
-              <span class="badge badge-success">✓ Hoàn thiện 4/4 Engine</span>
-            </div>
-            <div class="roadmap-grid">
-              <div class="roadmap-step">
-                <div class="roadmap-phase">Giai đoạn 1 • Core Engine</div>
-                <div class="roadmap-title">DataStore & UI Controller</div>
-                <div class="roadmap-desc">Quản lý trạng thái tập trung, lưu trữ offline qua localStorage, hỗ trợ Dark/Light mode và Sao lưu/Khôi phục JSON.</div>
-              </div>
-              <div class="roadmap-step">
-                <div class="roadmap-phase">Giai đoạn 2 • SM-2 Engine</div>
-                <div class="roadmap-title">Language Flashcards</div>
-                <div class="roadmap-desc">Thuật toán lặp lại ngắt quãng SuperMemo-2 (EF ≥ 1.3), hiệu ứng lật thẻ 3D, phát âm Web Speech API và phím tắt.</div>
-              </div>
-              <div class="roadmap-step">
-                <div class="roadmap-phase">Giai đoạn 3 • Quiz Engine</div>
-                <div class="roadmap-title">Quiz Builder & Runner</div>
-                <div class="roadmap-desc">Trình tạo bộ đề trắc nghiệm 4 đáp án kèm giải thích, trộn câu hỏi, đếm ngược, chấm thang 10 và lưu lịch sử.</div>
-              </div>
-              <div class="roadmap-step">
-                <div class="roadmap-phase">Giai đoạn 4 • Graph Engine</div>
-                <div class="roadmap-title">Mind Map Designer</div>
-                <div class="roadmap-desc">Canvas SVG kéo thả tự do, Pan/Zoom, nối nhánh Bézier, Auto-Layout, Undo/Redo và xuất PNG/SVG/JSON.</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-2">
+          <div class="grid grid-2" style="margin-bottom:22px;">
             <div class="card">
-              <div class="card-header"><div class="card-title">Truy cập nhanh</div></div>
+              <div class="card-header"><div class="card-title">Hành động nhanh</div></div>
               <div style="display:flex; flex-direction:column; gap:10px;">
-                <button class="btn btn-primary" onclick="UI.navigate('flashcards')">📚 Ôn tập Flashcards (${dueCount} thẻ đến hạn)</button>
-                <button class="btn btn-secondary" onclick="UI.navigate('quiz')">📝 Tạo & Làm bài Quiz</button>
-                <button class="btn btn-secondary" onclick="UI.navigate('mindmap')">🧠 Mở Mind Map Designer</button>
+                <button class="btn btn-primary" onclick="UI.navigate('flashcards'); UI.openAutoFlashcardModal()">✨ Tạo tự động Flashcards (Nguồn giáo dục)</button>
+                <button class="btn btn-primary" onclick="UI.navigate('quiz'); UI.openAutoQuizModal()">✨ Tạo tự động bộ Quiz (Nguồn giáo dục)</button>
+                <button class="btn btn-secondary" onclick="UI.navigate('mindmap'); UI.openNewMindMapModal()">🧠 Tạo Sơ đồ Tư duy mới</button>
               </div>
             </div>
             <div class="card">
               <div class="card-header"><div class="card-title">Lịch sử làm Quiz gần đây</div></div>
               ${state.quizHistory.length === 0
-                ? '<div style="color:var(--text-muted); font-size:0.88rem;">Chưa có lịch sử làm bài.</div>'
+                ? '<div style="color:var(--text-muted); font-size:0.88rem; padding:12px 0;">Chưa có lịch sử làm bài. Hãy tạo hoặc làm một bộ Quiz để bắt đầu theo dõi tiến độ.</div>'
                 : state.quizHistory.slice(0, 4).map(h => `
                   <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
                     <div>
@@ -1972,11 +2171,54 @@
                 `).join('')}
             </div>
           </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Quản lý dữ liệu cục bộ (localStorage)</div>
+                <div style="font-size:0.84rem; color:var(--text-muted);">Mọi dữ liệu được lưu trực tiếp trên trình duyệt của bạn, không gửi ra máy chủ ngoài.</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-secondary" onclick="DataStore.exportAllJSON()">⬇ Xuất bản sao lưu (JSON)</button>
+              <button class="btn btn-secondary" onclick="document.getElementById('global-import-input').click()">⬆ Khôi phục từ file JSON</button>
+            </div>
+            <div class="danger-zone">
+              <div>
+                <div style="font-weight:700; color:var(--danger); font-size:0.94rem;">Đặt lại toàn bộ dữ liệu</div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">Xóa vĩnh viễn toàn bộ Flashcards, Quiz, Mind Maps và lịch sử học tập trên máy này.</div>
+              </div>
+              <button class="btn btn-danger" onclick="UI.openResetDataModal()">🗑 Đặt lại toàn bộ dữ liệu</button>
+            </div>
+          </div>
         `;
       }
 
+      function openResetDataModal() {
+        openModal(
+          'Xác nhận đặt lại toàn bộ dữ liệu',
+          `<p style="color:var(--text-muted); font-size:0.92rem;">Bạn có chắc chắn muốn <strong>xóa sạch toàn bộ dữ liệu</strong> (Flashcards, Quiz, Mind Maps, lịch sử học tập) trong trình duyệt? Hành động này không thể hoàn tác.</p>`,
+          `
+            <button class="btn btn-secondary" onclick="UI.closeModal()">Hủy</button>
+            <button class="btn btn-danger" onclick="UI.confirmResetData()">Xác nhận xóa sạch</button>
+          `
+        );
+      }
+
+      function confirmResetData() {
+        DataStore.resetAllData();
+        fcSession = null;
+        fcManageDeckId = null;
+        quizEditId = null;
+        QuizEngine.exitRunner();
+        closeModal();
+        updateDueBadge();
+        renderCurrentView();
+        toast('Đã đặt lại toàn bộ dữ liệu về trạng thái trống ban đầu!', 'success');
+      }
+
       /* ------------------------------------------------------------------------
-         VIEW 2: LANGUAGE FLASHCARDS (SM-2)
+         VIEW 2: LANGUAGE FLASHCARDS (SM-2) + AUTO GENERATOR
          ------------------------------------------------------------------------ */
       function renderFlashcardsView() {
         const root = document.getElementById('view-root');
@@ -2085,7 +2327,24 @@
         }
 
         // Mode C: Deck list
-        actionsEl.innerHTML = `<button class="btn btn-primary btn-sm" onclick="UI.openDeckModal()">+ Tạo bộ thẻ mới</button>`;
+        actionsEl.innerHTML = `
+          <button class="btn btn-secondary btn-sm" onclick="UI.openAutoFlashcardModal()">✨ Tạo tự động</button>
+          <button class="btn btn-primary btn-sm" onclick="UI.openDeckModal()">+ Tạo bộ thẻ mới</button>
+        `;
+        if (state.decks.length === 0) {
+          root.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">📚</div>
+              <div class="empty-state-title">Chưa có bộ thẻ từ vựng nào</div>
+              <div class="empty-state-desc">Bắt đầu bằng cách tạo bộ thẻ thủ công hoặc sinh tự động từ các nguồn giáo dục chuẩn quốc tế (Oxford 3000™, IELTS Academic, AWL, Business English).</div>
+              <div class="empty-state-actions">
+                <button class="btn btn-primary" onclick="UI.openAutoFlashcardModal()">✨ Tạo tự động từ nguồn giáo dục</button>
+                <button class="btn btn-secondary" onclick="UI.openDeckModal()">+ Tạo thủ công</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
         root.innerHTML = `
           <div class="grid grid-2">
             ${state.decks.map(d => {
@@ -2096,6 +2355,7 @@
                     <div class="card-title">${escapeHTML(d.name)}</div>
                     <span class="badge ${due > 0 ? 'badge-warning' : 'badge-success'}">${due} đến hạn</span>
                   </div>
+                  ${d.source ? `<div style="margin-bottom:8px;"><span class="badge badge-info">Nguồn: ${escapeHTML(d.source)}</span></div>` : ''}
                   <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px;">${escapeHTML(d.desc || 'Không có mô tả')}</p>
                   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                     <span style="font-size:0.82rem; color:var(--text-muted);">Tổng: <strong>${d.cards.length}</strong> thẻ</span>
@@ -2111,6 +2371,51 @@
             }).join('')}
           </div>
         `;
+      }
+
+      function openAutoFlashcardModal() {
+        const sources = EduContentEngine.FLASHCARD_SOURCES;
+        openModal(
+          '✨ Tạo tự động Flashcards từ nguồn giáo dục',
+          `
+            <div class="form-group">
+              <label class="form-label">Chọn nguồn học liệu chuẩn giáo dục</label>
+              <select id="auto-fc-source" class="select">
+                ${Object.entries(sources).map(([k, v]) => `<option value="${k}">${escapeHTML(v.name)}</option>`).join('')}
+                <option value="mixed">Tổng hợp nhiều nguồn uy tín (Oxford / IELTS / AWL / Business)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số lượng thẻ muốn tạo</label>
+              <select id="auto-fc-count" class="select">
+                <option value="5">5 thẻ</option>
+                <option value="10" selected>10 thẻ</option>
+                <option value="15">15 thẻ</option>
+                <option value="20">20 thẻ (nếu chọn Tổng hợp)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tên bộ thẻ (để trống để đặt tự động)</label>
+              <input id="auto-fc-title" class="input" placeholder="VD: Ôn thi IELTS Tuần 1" />
+            </div>
+          `,
+          `
+            <button class="btn btn-secondary" onclick="UI.closeModal()">Hủy</button>
+            <button class="btn btn-primary" onclick="UI.runAutoFlashcard()">✨ Tạo bộ thẻ ngay</button>
+          `
+        );
+      }
+
+      function runAutoFlashcard() {
+        const source = document.getElementById('auto-fc-source').value;
+        const count = parseInt(document.getElementById('auto-fc-count').value, 10) || 10;
+        const title = document.getElementById('auto-fc-title').value.trim();
+        const deck = EduContentEngine.generateFlashcardDeck(source, count, title);
+        if (!deck) return toast('Không thể tạo bộ thẻ.', 'danger');
+        closeModal();
+        updateDueBadge();
+        renderFlashcardsView();
+        toast(`Đã tạo tự động bộ "${deck.name}" (${deck.cards.length} thẻ)!`, 'success');
       }
 
       function startFlashcardSession(deckId) {
@@ -2347,7 +2652,24 @@
         }
 
         // Mode C: Quiz List
-        actionsEl.innerHTML = `<button class="btn btn-primary btn-sm" onclick="UI.openQuizModal()">+ Tạo bộ câu hỏi</button>`;
+        actionsEl.innerHTML = `
+          <button class="btn btn-secondary btn-sm" onclick="UI.openAutoQuizModal()">✨ Tạo tự động</button>
+          <button class="btn btn-primary btn-sm" onclick="UI.openQuizModal()">+ Tạo bộ câu hỏi</button>
+        `;
+        if (state.quizzes.length === 0) {
+          root.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">📝</div>
+              <div class="empty-state-title">Chưa có bộ câu hỏi Quiz nào</div>
+              <div class="empty-state-desc">Tự soạn bộ đề trắc nghiệm 4 đáp án hoặc tạo nhanh từ ngân hàng câu hỏi chuẩn giáo dục (Cambridge, Harvard CS50, OpenStax, Khan Academy, Britannica).</div>
+              <div class="empty-state-actions">
+                <button class="btn btn-primary" onclick="UI.openAutoQuizModal()">✨ Tạo tự động từ nguồn giáo dục</button>
+                <button class="btn btn-secondary" onclick="UI.openQuizModal()">+ Tạo thủ công</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
         root.innerHTML = `
           <div class="grid grid-2" style="margin-bottom:22px;">
             ${state.quizzes.map(q => `
@@ -2356,12 +2678,13 @@
                   <div class="card-title">${escapeHTML(q.title)}</div>
                   <span class="badge badge-info">⏱ ${q.timeMinutes} phút</span>
                 </div>
+                ${q.source ? `<div style="margin-bottom:8px;"><span class="badge badge-primary">Nguồn: ${escapeHTML(q.source)}</span></div>` : ''}
                 <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">${escapeHTML(q.desc || '')}</p>
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                   <span style="font-size:0.82rem; color:var(--text-muted);"><strong>${q.questions.length}</strong> câu hỏi</span>
                   <div style="display:flex; gap:6px; flex-wrap:wrap;">
                     <button class="btn btn-primary btn-sm" onclick="QuizEngine.startQuiz('${q.id}', false)">▶ Làm bài</button>
-                    <button class="btn btn-secondary btn-sm" onclick="QuizEngine.startQuiz('${q.id}', true)" title="Trộn thứ tự câu hỏi">🔀 Trộn đề</button>
+                    <button class="btn btn-secondary btn-sm" onclick="QuizEngine.startQuiz('${q.id}', true)" title="Trộn câu hỏi & đáp án">🔀 Trộn đề</button>
                     <button class="btn btn-secondary btn-sm" onclick="UI.openQuizBuilder('${q.id}')">Soạn câu hỏi</button>
                     <button class="btn btn-danger btn-sm" onclick="UI.deleteQuiz('${q.id}')">🗑</button>
                   </div>
@@ -2370,6 +2693,67 @@
             `).join('')}
           </div>
         `;
+      }
+
+      function openAutoQuizModal() {
+        const sources = EduContentEngine.QUIZ_SOURCES;
+        openModal(
+          '✨ Tạo tự động bộ Quiz từ nguồn giáo dục',
+          `
+            <div class="form-group">
+              <label class="form-label">Chọn lĩnh vực & nguồn giáo dục</label>
+              <select id="auto-qz-cat" class="select">
+                ${Object.entries(sources).map(([k, v]) => `<option value="${k}">${escapeHTML(v.name)}</option>`).join('')}
+                <option value="mixed">Tổng hợp đa lĩnh vực</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Độ khó</label>
+              <select id="auto-qz-diff" class="select">
+                <option value="all">Tất cả độ khó</option>
+                <option value="basic">Cơ bản</option>
+                <option value="medium">Trung bình</option>
+                <option value="advanced">Nâng cao</option>
+              </select>
+            </div>
+            <div class="grid grid-2" style="gap:10px;">
+              <div class="form-group">
+                <label class="form-label">Số câu hỏi</label>
+                <select id="auto-qz-count" class="select">
+                  <option value="5" selected>5 câu</option>
+                  <option value="8">8 câu</option>
+                  <option value="10">10 câu</option>
+                  <option value="15">15 câu</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Thời gian (phút)</label>
+                <input id="auto-qz-time" type="number" min="1" max="120" class="input" value="5" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tên bộ đề (để trống để đặt tự động)</label>
+              <input id="auto-qz-title" class="input" placeholder="VD: Kiểm tra CS50 nhanh" />
+            </div>
+          `,
+          `
+            <button class="btn btn-secondary" onclick="UI.closeModal()">Hủy</button>
+            <button class="btn btn-primary" onclick="UI.runAutoQuiz()">✨ Tạo bộ Quiz ngay</button>
+          `
+        );
+      }
+
+      function runAutoQuiz() {
+        const cat = document.getElementById('auto-qz-cat').value;
+        const diff = document.getElementById('auto-qz-diff').value;
+        const count = parseInt(document.getElementById('auto-qz-count').value, 10) || 5;
+        const time = parseInt(document.getElementById('auto-qz-time').value, 10) || 5;
+        const title = document.getElementById('auto-qz-title').value.trim();
+        const quiz = EduContentEngine.generateQuiz(cat, diff, count, time, title);
+        if (!quiz) return toast('Không tìm thấy câu hỏi phù hợp.', 'warning');
+        closeModal();
+        renderQuizView();
+        toast(`Đã tạo tự động bộ "${quiz.title}" (${quiz.questions.length} câu)!`, 'success');
       }
 
       function openQuizBuilder(id) { quizEditId = id; renderQuizView(); }
@@ -2473,7 +2857,7 @@
       }
 
       /* ------------------------------------------------------------------------
-         VIEW 4: MIND MAP DESIGNER
+         VIEW 4: MIND MAP DESIGNER (HỖ TRỢ EMPTY STATE, ĐỔI TÊN & XÓA SƠ ĐỒ)
          ------------------------------------------------------------------------ */
       function renderMindMapView() {
         const root = document.getElementById('view-root');
@@ -2481,11 +2865,34 @@
         const maps = DataStore.getState().mindmaps;
         const active = MindMapEngine.getActiveMap();
 
+        if (!active) {
+          root.classList.remove('no-padding');
+          actionsEl.innerHTML = `
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('mm-import-input').click()">⬆ Nhập JSON</button>
+            <button class="btn btn-primary btn-sm" onclick="UI.openNewMindMapModal()">+ Tạo sơ đồ mới</button>
+          `;
+          root.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">🧠</div>
+              <div class="empty-state-title">Chưa có Sơ đồ Tư duy nào</div>
+              <div class="empty-state-desc">Tạo sơ đồ tư duy mới để kéo thả node, nối nhánh Bézier, tự động sắp xếp bố cục và xuất ảnh PNG/SVG/JSON.</div>
+              <div class="empty-state-actions">
+                <button class="btn btn-primary" onclick="UI.openNewMindMapModal()">+ Tạo Sơ đồ Tư duy mới</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('mm-import-input').click()">⬆ Nhập từ file JSON</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        root.classList.add('no-padding');
         actionsEl.innerHTML = `
-          <select class="select" style="width:auto; padding:6px 10px;" onchange="MindMapEngine.switchMap(this.value)">
+          <select class="select" style="width:auto; max-width:190px; padding:6px 10px;" onchange="MindMapEngine.switchMap(this.value)">
             ${maps.map(m => `<option value="${m.id}" ${m.id === active.id ? 'selected' : ''}>${escapeHTML(m.title)}</option>`).join('')}
           </select>
-          <button class="btn btn-primary btn-sm" onclick="UI.openNewMindMapModal()">+ Sơ đồ mới</button>
+          <button class="btn btn-secondary btn-sm" onclick="UI.openRenameMindMapModal()" title="Đổi tên sơ đồ">✏️</button>
+          <button class="btn btn-danger btn-sm" onclick="UI.openDeleteMindMapModal()" title="Xóa sơ đồ này">🗑 Xóa sơ đồ</button>
+          <button class="btn btn-primary btn-sm" onclick="UI.openNewMindMapModal()">+ Mới</button>
         `;
 
         root.innerHTML = `
@@ -2533,6 +2940,32 @@
         setTimeout(() => MindMapEngine.fitView(), 20);
       }
 
+      function openRenameMindMapModal() {
+        const active = MindMapEngine.getActiveMap();
+        if (!active) return;
+        openModal(
+          'Đổi tên Sơ đồ Tư duy',
+          `<div class="form-group"><label class="form-label">Tên sơ đồ mới</label><input id="m-mm-rename" class="input" value="${escapeHTML(active.title)}" /></div>`,
+          `
+            <button class="btn btn-secondary" onclick="UI.closeModal()">Hủy</button>
+            <button class="btn btn-primary" onclick="MindMapEngine.renameActiveMap(document.getElementById('m-mm-rename').value); UI.closeModal();">Lưu tên mới</button>
+          `
+        );
+      }
+
+      function openDeleteMindMapModal() {
+        const active = MindMapEngine.getActiveMap();
+        if (!active) return;
+        openModal(
+          'Xác nhận xóa Sơ đồ Tư duy',
+          `<p style="color:var(--text-muted); font-size:0.92rem;">Bạn có chắc chắn muốn xóa vĩnh viễn sơ đồ <strong>"${escapeHTML(active.title)}"</strong> không?</p>`,
+          `
+            <button class="btn btn-secondary" onclick="UI.closeModal()">Hủy</button>
+            <button class="btn btn-danger" onclick="MindMapEngine.deleteActiveMap(); UI.closeModal();">Xóa sơ đồ</button>
+          `
+        );
+      }
+
       function openNewMindMapModal() {
         openModal(
           'Tạo Sơ đồ Tư duy mới',
@@ -2572,6 +3005,12 @@
         toast,
         openModal,
         closeModal,
+        openResetDataModal,
+        confirmResetData,
+        openAutoFlashcardModal,
+        runAutoFlashcard,
+        openAutoQuizModal,
+        runAutoQuiz,
         startFlashcardSession,
         flipFlashcard,
         rateFlashcard,
@@ -2593,6 +3032,8 @@
         saveQuestion,
         deleteQuestion,
         openNewMindMapModal,
+        openRenameMindMapModal,
+        openDeleteMindMapModal,
         createMindMap
       };
     })();
