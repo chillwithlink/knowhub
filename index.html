@@ -1,0 +1,2604 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KnowHub Studio — Học Tập & Quản Lý Tri Thức</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (LIGHT / DARK)
+       ========================================================================== */
+    :root {
+      --bg-app: #f4f6f9;
+      --bg-sidebar: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-inverse: #ffffff;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --info: #0ea5e9;
+      --info-soft: rgba(14, 165, 233, 0.12);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --sidebar-w: 260px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-sidebar: #111827;
+      --bg-surface: #1e293b;
+      --bg-surface-alt: #0f172a;
+      --bg-hover: #263348;
+      --border: #334155;
+      --border-strong: #475569;
+
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-inverse: #ffffff;
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: 0.925rem;
+      color: inherit;
+    }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: var(--primary); text-decoration: none; }
+
+    /* ==========================================================================
+       3. LAYOUT: SIDEBAR & MAIN
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+      z-index: 40;
+    }
+
+    .brand {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    }
+    .brand-title { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); }
+
+    .nav-list {
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: all var(--transition);
+      text-align: left;
+      width: 100%;
+    }
+    .nav-item:hover { background: var(--bg-hover); color: var(--text-main); }
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .nav-badge {
+      margin-left: auto;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 60px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-menu-btn {
+      display: none;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+    }
+    .mobile-menu-btn:hover { background: var(--bg-hover); }
+    .page-title { font-size: 1.15rem; font-weight: 700; }
+
+    .view-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .view-container.no-padding {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       4. UI COMPONENTS (CARDS, BUTTONS, INPUTS, MODALS, TOASTS)
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .card-title { font-size: 1.05rem; font-weight: 700; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary { background: var(--bg-surface-alt); border: 1px solid var(--border); color: var(--text-main); }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--border-strong); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { filter: brightness(0.92); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
+    .btn-ghost { color: var(--text-muted); padding: 7px 10px; }
+    .btn-ghost:hover:not(:disabled) { background: var(--bg-hover); color: var(--text-main); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-icon { padding: 8px; border-radius: var(--radius-sm); }
+
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--text-main);
+      transition: border-color var(--transition);
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .textarea { resize: vertical; min-height: 76px; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
+
+    .grid { display: grid; gap: 18px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-info { background: var(--info-soft); color: var(--info); }
+
+    /* ==========================================================================
+       5. DASHBOARD & ROADMAP
+       ========================================================================== */
+    .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .stat-val { font-size: 1.65rem; font-weight: 800; line-height: 1.2; }
+    .stat-label { font-size: 0.82rem; color: var(--text-muted); }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .roadmap-step {
+      position: relative;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+    }
+    .roadmap-phase {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .roadmap-title { font-weight: 700; margin-bottom: 6px; font-size: 0.96rem; }
+    .roadmap-desc { font-size: 0.83rem; color: var(--text-muted); }
+
+    /* ==========================================================================
+       6. FLASHCARDS & 3D FLIP
+       ========================================================================== */
+    .flashcard-stage {
+      max-width: 620px;
+      margin: 0 auto;
+      perspective: 1200px;
+    }
+    .flashcard-3d {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flashcard-3d.flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+    .fc-word { font-size: 2.1rem; font-weight: 800; margin-bottom: 8px; }
+    .fc-ipa { font-size: 1.05rem; color: var(--primary); font-family: monospace; margin-bottom: 16px; }
+    .fc-meaning { font-size: 1.55rem; font-weight: 700; color: var(--success); margin-bottom: 14px; }
+    .fc-example {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      background: var(--bg-surface-alt);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--primary);
+      max-width: 100%;
+    }
+    .sm2-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .sm2-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      transition: all var(--transition);
+    }
+    .sm2-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .sm2-btn .sm2-label { font-weight: 700; font-size: 0.9rem; }
+    .sm2-btn .sm2-time { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+    .sm2-again { border-color: var(--danger); color: var(--danger); }
+    .sm2-hard { border-color: var(--warning); color: var(--warning); }
+    .sm2-good { border-color: var(--success); color: var(--success); }
+    .sm2-easy { border-color: var(--info); color: var(--info); }
+
+    /* ==========================================================================
+       7. QUIZ BUILDER & RUNNER
+       ========================================================================== */
+    .quiz-progress-bar {
+      height: 8px;
+      background: var(--bg-hover);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-align: left;
+      width: 100%;
+    }
+    .quiz-option:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+    .quiz-option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .quiz-option.selected .quiz-option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       8. MIND MAP DESIGNER
+       ========================================================================== */
+    .mindmap-layout {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+    }
+    .mm-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    .mm-divider { width: 1px; height: 24px; background: var(--border); margin: 0 4px; }
+    .mm-canvas-wrap {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-app);
+      background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+      background-size: 22px 22px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    .mm-canvas-wrap.panning { cursor: grabbing; }
+    .mm-canvas-wrap.connect-mode { cursor: crosshair; }
+    #mm-svg { width: 100%; height: 100%; display: block; }
+    .mm-node { cursor: pointer; }
+    .mm-node rect { transition: filter 0.15s ease; }
+    .mm-node:hover rect { filter: brightness(1.06); }
+    .mm-node.selected rect { stroke: var(--text-main); stroke-width: 3px; stroke-dasharray: 5 3; }
+    .mm-node.connect-source rect { stroke: var(--warning); stroke-width: 3.5px; }
+
+    .mm-floating-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+      pointer-events: none;
+    }
+    .mm-zoom-controls {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      display: flex;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+    }
+    .mm-color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .mm-color-dot:hover { transform: scale(1.15); }
+    .mm-inline-editor {
+      position: absolute;
+      z-index: 30;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      outline: none;
+      min-width: 140px;
+    }
+
+    /* ==========================================================================
+       9. MODAL & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      animation: slideIn 0.25s ease;
+    }
+    .toast.success { border-left-color: var(--success); }
+    .toast.danger { border-left-color: var(--danger); }
+    .toast.warning { border-left-color: var(--warning); }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE
+       ========================================================================== */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 35;
+    }
+    @media (max-width: 860px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .mobile-menu-btn { display: inline-flex; }
+      .sm2-actions { grid-template-columns: repeat(2, 1fr); }
+      .mm-floating-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay" onclick="UI.toggleSidebar(false)"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">KH</div>
+        <div>
+          <div class="brand-title">KnowHub Studio</div>
+          <div class="brand-sub">Học tập & Quản lý tri thức</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard" onclick="UI.navigate('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Tổng quan & Lộ trình
+        </button>
+        <button class="nav-item" data-view="flashcards" onclick="UI.navigate('flashcards')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+          Language Flashcards
+          <span id="nav-due-badge" class="nav-badge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-view="quiz" onclick="UI.navigate('quiz')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Quiz Builder
+        </button>
+        <button class="nav-item" data-view="mindmap" onclick="UI.navigate('mindmap')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M14.2 9.8L17.5 6.5M9.8 14.2L6.5 17.5M14.2 14.2L17.5 17.5"/></svg>
+          Mind Map Designer
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span style="font-size:0.78rem; color:var(--text-muted)">Giao diện</span>
+        <button id="theme-toggle-btn" class="btn btn-secondary btn-sm" onclick="UI.toggleTheme()">
+          🌙 Chế độ tối
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="UI.toggleSidebar(true)" aria-label="Mở menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <h1 id="topbar-title" class="page-title">Tổng quan & Lộ trình</h1>
+        </div>
+        <div id="topbar-actions" style="display:flex; gap:8px; align-items:center;"></div>
+      </header>
+
+      <main id="view-root" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size:1.1rem; font-weight:700;"></h3>
+        <button class="btn-ghost btn-icon" onclick="UI.closeModal()">✕</button>
+      </div>
+      <div id="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Hidden file inputs for JSON Import -->
+  <input type="file" id="global-import-input" accept=".json" style="display:none" />
+  <input type="file" id="mm-import-input" accept=".json" style="display:none" />
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script>
+    /* ==========================================================================
+       MODULE 1: DATASTORE ENGINE (Offline Persistence & Seed Data)
+       ========================================================================== */
+    const DataStore = (() => {
+      const STORAGE_KEY = 'knowhub_studio_data_v1';
+      const THEME_KEY = 'knowhub_studio_theme';
+
+      const uid = (prefix = 'id') => `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      const todayStr = () => new Date().toISOString().slice(0, 10);
+
+      function getDefaultData() {
+        const now = Date.now();
+        return {
+          meta: {
+            streak: 3,
+            lastStudyDate: todayStr(),
+            totalReviews: 12
+          },
+          decks: [
+            {
+              id: 'deck_en_comm',
+              name: 'Tiếng Anh Công Việc & Giao Tiếp',
+              desc: 'Từ vựng cốt lõi dùng trong môi trường công nghệ và kinh doanh.',
+              cards: [
+                { id: uid('fc'), front: 'Collaborate', ipa: '/kəˈlæb.ə.reɪt/', back: 'Cộng tác, hợp tác', example: 'We collaborate closely with the design team to ship faster.', ef: 2.5, interval: 0, reps: 0, dueDate: now },
+                { id: uid('fc'), front: 'Implement', ipa: '/ˈɪm.plɪ.ment/', back: 'Triển khai, thực thi', example: 'They decided to implement the new spaced repetition algorithm.', ef: 2.5, interval: 0, reps: 0, dueDate: now },
+                { id: uid('fc'), front: 'Resilient', ipa: '/rɪˈzɪl.jənt/', back: 'Kiên cường, có khả năng phục hồi nhanh', example: 'A resilient system continues operating despite minor failures.', ef: 2.5, interval: 0, reps: 0, dueDate: now },
+                { id: uid('fc'), front: 'Optimize', ipa: '/ˈɒp.tɪ.maɪz/', back: 'Tối ưu hóa', example: 'Let us optimize the rendering loop for smooth 60fps performance.', ef: 2.5, interval: 0, reps: 0, dueDate: now },
+                { id: uid('fc'), front: 'Milestone', ipa: '/ˈmaɪl.stəʊn/', back: 'Cột mốc quan trọng', example: 'Launching version 1.0 was a major milestone for our team.', ef: 2.5, interval: 0, reps: 0, dueDate: now }
+              ]
+            },
+            {
+              id: 'deck_ielts',
+              name: 'Từ Vựng IELTS Academic',
+              desc: 'Các từ vựng học thuật thường gặp trong IELTS Reading & Writing.',
+              cards: [
+                { id: uid('fc'), front: 'Ubiquitous', ipa: '/juːˈbɪk.wɪ.təs/', back: 'Có mặt ở khắp mọi nơi', example: 'Smartphones have become ubiquitous in modern daily life.', ef: 2.5, interval: 0, reps: 0, dueDate: now },
+                { id: uid('fc'), front: 'Mitigate', ipa: '/ˈmɪt.ɪ.ɡeɪt/', back: 'Giảm nhẹ, làm dịu bớt', example: 'Strict policies are needed to mitigate climate change impacts.', ef: 2.5, interval: 0, reps: 0, dueDate: now },
+                { id: uid('fc'), front: 'Paradigm', ipa: '/ˈpær.ə.daɪm/', back: 'Mô hình, hệ chuẩn mực', example: 'Artificial intelligence is creating a new paradigm in education.', ef: 2.5, interval: 0, reps: 0, dueDate: now }
+              ]
+            }
+          ],
+          quizzes: [
+            {
+              id: 'quiz_en_1',
+              title: 'Tiếng Anh Tổng Hợp (Grammar & Vocab)',
+              desc: 'Kiểm tra nhanh kiến thức ngữ pháp và từ vựng tiếng Anh thông dụng.',
+              timeMinutes: 5,
+              questions: [
+                {
+                  id: uid('q'),
+                  text: 'She ____ in this company since 2021.',
+                  options: ['works', 'worked', 'has worked', 'is working'],
+                  correctIndex: 2,
+                  explanation: 'Dùng thì Hiện tại hoàn thành (has worked) vì có dấu hiệu "since 2021" diễn tả hành động bắt đầu trong quá khứ và kéo dài tới hiện tại.'
+                },
+                {
+                  id: uid('q'),
+                  text: 'Từ nào đồng nghĩa với "Mitigate"?',
+                  options: ['Alleviate', 'Aggravate', 'Ignore', 'Expand'],
+                  correctIndex: 0,
+                  explanation: '"Mitigate" và "Alleviate" đều mang nghĩa làm giảm nhẹ mức độ nghiêm trọng của một vấn đề.'
+                },
+                {
+                  id: uid('q'),
+                  text: 'If I ____ you, I would review flashcards every morning.',
+                  options: ['am', 'was', 'were', 'had been'],
+                  correctIndex: 2,
+                  explanation: 'Câu điều kiện loại 2 diễn tả giả định không có thật ở hiện tại, sử dụng "were" cho mọi ngôi.'
+                },
+                {
+                  id: uid('q'),
+                  text: 'The algorithm was designed ____ memory retention.',
+                  options: ['improving', 'to improve', 'improved', 'improve'],
+                  correctIndex: 1,
+                  explanation: 'Cấu trúc "be designed to + V-inf" diễn tả mục đích thiết kế của một hệ thống hoặc công cụ.'
+                }
+              ]
+            },
+            {
+              id: 'quiz_cs_1',
+              title: 'Khoa Học Máy Tính Cơ Bản',
+              desc: 'Cấu trúc dữ liệu, thuật toán và nguyên lý lập trình web.',
+              timeMinutes: 6,
+              questions: [
+                {
+                  id: uid('q'),
+                  text: 'Độ phức tạp thời gian trung bình của thuật toán tìm kiếm nhị phân (Binary Search) là bao nhiêu?',
+                  options: ['O(n)', 'O(log n)', 'O(n log n)', 'O(1)'],
+                  correctIndex: 1,
+                  explanation: 'Binary Search chia đôi không gian tìm kiếm sau mỗi bước nên độ phức tạp thời gian là O(log n).'
+                },
+                {
+                  id: uid('q'),
+                  text: 'Trong thuật toán Spaced Repetition SM-2, giá trị Easiness Factor (EF) tối thiểu là bao nhiêu?',
+                  options: ['1.0', '1.3', '2.0', '2.5'],
+                  correctIndex: 1,
+                  explanation: 'Thuật toán SuperMemo-2 quy định EF không bao giờ giảm xuống dưới 1.3 để tránh khoảng cách ôn tập bị co lại quá mức.'
+                },
+                {
+                  id: uid('q'),
+                  text: 'Cấu trúc dữ liệu nào hoạt động theo nguyên tắc LIFO (Last In, First Out)?',
+                  options: ['Queue (Hàng đợi)', 'Stack (Ngăn xếp)', 'Linked List', 'Hash Table'],
+                  correctIndex: 1,
+                  explanation: 'Stack (Ngăn xếp) cho phép phần tử vào sau cùng sẽ được lấy ra đầu tiên (LIFO), thường dùng cho tính năng Undo/Redo.'
+                },
+                {
+                  id: uid('q'),
+                  text: 'Trong đồ họa SVG, lệnh đường cong nào dùng để vẽ đường cong Cubic Bézier?',
+                  options: ['L (LineTo)', 'Q (Quadratic)', 'C (CurveTo)', 'A (Arc)'],
+                  correctIndex: 2,
+                  explanation: 'Lệnh "C x1 y1, x2 y2, x y" trong thẻ <path> của SVG dùng để vẽ đường cong Cubic Bézier với 2 điểm điều khiển.'
+                }
+              ]
+            }
+          ],
+          quizHistory: [
+            { id: uid('qh'), quizId: 'quiz_cs_1', quizTitle: 'Khoa Học Máy Tính Cơ Bản', score10: 7.5, percent: 75, correct: 3, total: 4, date: Date.now() - 86400000 }
+          ],
+          mindmaps: [
+            {
+              id: 'mm_default',
+              title: 'Hệ Thống Học Tập Hiệu Quả',
+              nodes: [
+                { id: 'n_root', text: 'Học Tập Hiệu Quả', x: 0, y: 0, parentId: null, color: '#4f46e5' },
+                { id: 'n_1', text: 'Spaced Repetition', x: 260, y: -120, parentId: 'n_root', color: '#10b981' },
+                { id: 'n_1_1', text: 'Thuật toán SM-2', x: 500, y: -170, parentId: 'n_1', color: '#059669' },
+                { id: 'n_1_2', text: 'Ôn đúng điểm quên', x: 500, y: -70, parentId: 'n_1', color: '#059669' },
+                { id: 'n_2', text: 'Active Recall', x: 260, y: 120, parentId: 'n_root', color: '#f59e0b' },
+                { id: 'n_2_1', text: 'Làm Quiz kiểm tra', x: 500, y: 80, parentId: 'n_2', color: '#d97706' },
+                { id: 'n_2_2', text: 'Giải thích lại bằng lời', x: 500, y: 170, parentId: 'n_2', color: '#d97706' },
+                { id: 'n_3', text: 'Tư Duy Hệ Thống', x: -260, y: 0, parentId: 'n_root', color: '#0ea5e9' },
+                { id: 'n_3_1', text: 'Vẽ Mind Map', x: -500, y: -60, parentId: 'n_3', color: '#0284c7' },
+                { id: 'n_3_2', text: 'Kết nối ý tưởng', x: -500, y: 60, parentId: 'n_3', color: '#0284c7' }
+              ]
+            }
+          ]
+        };
+      }
+
+      let state = load();
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultData();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.decks) || !Array.isArray(parsed.quizzes) || !Array.isArray(parsed.mindmaps)) {
+            return getDefaultData();
+          }
+          return parsed;
+        } catch (e) {
+          console.error('Lỗi đọc localStorage:', e);
+          return getDefaultData();
+        }
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          UI.toast('Không thể lưu dữ liệu vào localStorage!', 'danger');
+        }
+      }
+
+      function recordStudyActivity() {
+        const today = todayStr();
+        const last = state.meta.lastStudyDate;
+        if (last !== today) {
+          const diffDays = Math.round((new Date(today) - new Date(last)) / 86400000);
+          state.meta.streak = diffDays === 1 ? (state.meta.streak || 0) + 1 : 1;
+          state.meta.lastStudyDate = today;
+        }
+        state.meta.totalReviews = (state.meta.totalReviews || 0) + 1;
+        save();
+      }
+
+      function exportAllJSON() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `knowhub-backup-${todayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        UI.toast('Đã xuất file sao lưu JSON thành công!', 'success');
+      }
+
+      function importAllJSON(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            if (!parsed.decks || !parsed.quizzes || !parsed.mindmaps) {
+              throw new Error('Cấu trúc file JSON không hợp lệ.');
+            }
+            state = parsed;
+            save();
+            UI.toast('Khôi phục dữ liệu thành công!', 'success');
+            UI.renderCurrentView();
+            UI.updateDueBadge();
+          } catch (err) {
+            UI.toast('Lỗi nhập JSON: ' + err.message, 'danger');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      return {
+        getState: () => state,
+        save,
+        uid,
+        recordStudyActivity,
+        exportAllJSON,
+        importAllJSON,
+        getTheme: () => localStorage.getItem(THEME_KEY) || 'light',
+        setTheme: (t) => localStorage.setItem(THEME_KEY, t)
+      };
+    })();
+
+    /* ==========================================================================
+       MODULE 2: SM-2 ALGORITHM ENGINE (SuperMemo-2 Spaced Repetition)
+       ========================================================================== */
+    const SM2Engine = (() => {
+      const DAY_MS = 86400000;
+      const MIN_EF = 1.3;
+
+      /**
+       * Tính toán trạng thái thẻ tiếp theo theo chuẩn SM-2 với 4 mức đánh giá:
+       * rating: 0 = Quên (Again), 1 = Khó (Hard), 2 = Tốt (Good), 3 = Dễ (Easy)
+       */
+      function calculateNext(card, rating) {
+        let ef = card.ef || 2.5;
+        let reps = card.reps || 0;
+        let interval = card.interval || 0; // đơn vị: ngày (0 = ôn lại sau 10 phút)
+        let nextDueMs;
+
+        // Quy đổi rating 0..3 sang thang quality q (1, 3, 4, 5) của SM-2
+        const qMap = [1, 3, 4, 5];
+        const q = qMap[rating];
+
+        if (rating === 0) {
+          // Quên: reset số lần lặp, ôn lại sau 10 phút
+          reps = 0;
+          interval = 0;
+          ef = Math.max(MIN_EF, ef - 0.2);
+          nextDueMs = Date.now() + 10 * 60 * 1000;
+        } else {
+          // Công thức cập nhật Easiness Factor chuẩn SM-2
+          ef = ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
+          if (ef < MIN_EF) ef = MIN_EF;
+          ef = Math.round(ef * 100) / 100;
+
+          if (reps === 0) {
+            interval = rating === 1 ? 1 : rating === 2 ? 1 : 4;
+          } else if (reps === 1) {
+            interval = rating === 1 ? 3 : rating === 2 ? 6 : 8;
+          } else {
+            const mult = rating === 1 ? 1.2 : rating === 2 ? ef : ef * 1.3;
+            interval = Math.max(1, Math.round(interval * mult));
+          }
+          reps += 1;
+          nextDueMs = Date.now() + interval * DAY_MS;
+        }
+
+        return { ef, reps, interval, dueDate: nextDueMs };
+      }
+
+      function formatInterval(card, rating) {
+        const res = calculateNext(card, rating);
+        if (res.interval === 0) return '10 phút';
+        if (res.interval === 1) return '1 ngày';
+        if (res.interval < 30) return `${res.interval} ngày`;
+        const months = Math.round((res.interval / 30) * 10) / 10;
+        return `${months} tháng`;
+      }
+
+      function getDueCards(deck) {
+        const now = Date.now();
+        return deck.cards.filter(c => (c.dueDate || 0) <= now);
+      }
+
+      function getTotalDueCount() {
+        const now = Date.now();
+        return DataStore.getState().decks.reduce((sum, d) => {
+          return sum + d.cards.filter(c => (c.dueDate || 0) <= now).length;
+        }, 0);
+      }
+
+      function speak(text) {
+        if (!('speechSynthesis' in window)) {
+          UI.toast('Trình duyệt không hỗ trợ Web Speech API.', 'warning');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      }
+
+      return { calculateNext, formatInterval, getDueCards, getTotalDueCount, speak };
+    })();
+
+    /* ==========================================================================
+       MODULE 3: QUIZ ENGINE (Builder, Runner, Grading & History)
+       ========================================================================== */
+    const QuizEngine = (() => {
+      let runner = null;
+      let timerId = null;
+
+      function startQuiz(quizId, shuffle = false) {
+        const quiz = DataStore.getState().quizzes.find(q => q.id === quizId);
+        if (!quiz || quiz.questions.length === 0) {
+          UI.toast('Bộ câu hỏi chưa có câu hỏi nào!', 'warning');
+          return;
+        }
+        const questions = quiz.questions.map(q => ({ ...q }));
+        if (shuffle) {
+          for (let i = questions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [questions[i], questions[j]] = [questions[j], questions[i]];
+          }
+        }
+        runner = {
+          quizId: quiz.id,
+          title: quiz.title,
+          questions,
+          currentIndex: 0,
+          answers: new Array(questions.length).fill(null),
+          remainingSec: (quiz.timeMinutes || 5) * 60,
+          finished: false,
+          result: null
+        };
+        startTimer();
+        UI.renderQuizView();
+      }
+
+      function startTimer() {
+        stopTimer();
+        timerId = setInterval(() => {
+          if (!runner || runner.finished) return stopTimer();
+          runner.remainingSec -= 1;
+          const el = document.getElementById('quiz-timer-display');
+          if (el) el.textContent = formatTime(runner.remainingSec);
+          if (runner.remainingSec <= 0) {
+            UI.toast('Hết thời gian! Hệ thống tự động nộp bài.', 'warning');
+            submitQuiz();
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+      }
+
+      function formatTime(sec) {
+        const m = Math.floor(Math.max(0, sec) / 60);
+        const s = Math.max(0, sec) % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function selectAnswer(qIdx, optIdx) {
+        if (!runner || runner.finished) return;
+        runner.answers[qIdx] = optIdx;
+        UI.renderQuizView();
+      }
+
+      function submitQuiz() {
+        if (!runner || runner.finished) return;
+        stopTimer();
+        let correct = 0;
+        runner.questions.forEach((q, idx) => {
+          if (runner.answers[idx] === q.correctIndex) correct++;
+        });
+        const total = runner.questions.length;
+        const percent = Math.round((correct / total) * 100);
+        const score10 = Math.round((correct / total) * 100) / 10;
+        let grade = 'Cần cố gắng';
+        if (score10 >= 9) grade = 'Xuất sắc';
+        else if (score10 >= 8) grade = 'Giỏi';
+        else if (score10 >= 6.5) grade = 'Khá';
+        else if (score10 >= 5) grade = 'Trung bình';
+
+        runner.finished = true;
+        runner.result = { correct, total, percent, score10, grade };
+
+        DataStore.getState().quizHistory.unshift({
+          id: DataStore.uid('qh'),
+          quizId: runner.quizId,
+          quizTitle: runner.title,
+          score10,
+          percent,
+          correct,
+          total,
+          date: Date.now()
+        });
+        DataStore.recordStudyActivity();
+        UI.renderQuizView();
+      }
+
+      function exitRunner() {
+        stopTimer();
+        runner = null;
+        UI.renderQuizView();
+      }
+
+      return {
+        getRunner: () => runner,
+        startQuiz,
+        stopTimer,
+        formatTime,
+        selectAnswer,
+        submitQuiz,
+        exitRunner
+      };
+    })();
+
+    /* ==========================================================================
+       MODULE 4: MIND MAP GRAPH, INTERACTION & EXPORT ENGINE
+       ========================================================================== */
+    const MindMapEngine = (() => {
+      const COLORS = ['#4f46e5', '#10b981', '#f59e0b', '#0ea5e9', '#ec4899', '#8b5cf6', '#ef4444', '#64748b'];
+      let currentMapId = null;
+      let selectedNodeId = null;
+      let connectMode = false;
+      let connectSourceId = null;
+
+      // Viewport transform
+      let view = { x: 0, y: 0, scale: 1 };
+      let draggingNode = null;
+      let panning = false;
+      let dragStart = { x: 0, y: 0 };
+      let nodeStart = { x: 0, y: 0 };
+
+      // Undo / Redo stacks
+      let undoStack = [];
+      let redoStack = [];
+
+      function getActiveMap() {
+        const maps = DataStore.getState().mindmaps;
+        if (!maps.length) {
+          const fresh = {
+            id: DataStore.uid('mm'),
+            title: 'Sơ đồ mới',
+            nodes: [{ id: 'n_root', text: 'Ý tưởng chính', x: 0, y: 0, parentId: null, color: '#4f46e5' }]
+          };
+          maps.push(fresh);
+          DataStore.save();
+        }
+        let map = maps.find(m => m.id === currentMapId);
+        if (!map) {
+          map = maps[0];
+          currentMapId = map.id;
+        }
+        return map;
+      }
+
+      function pushHistory() {
+        const map = getActiveMap();
+        undoStack.push(JSON.stringify(map.nodes));
+        if (undoStack.length > 40) undoStack.shift();
+        redoStack = [];
+      }
+
+      function undo() {
+        if (!undoStack.length) return UI.toast('Không có thao tác để hoàn tác.', 'warning');
+        const map = getActiveMap();
+        redoStack.push(JSON.stringify(map.nodes));
+        map.nodes = JSON.parse(undoStack.pop());
+        DataStore.save();
+        renderSVG();
+      }
+
+      function redo() {
+        if (!redoStack.length) return UI.toast('Không có thao tác để làm lại.', 'warning');
+        const map = getActiveMap();
+        undoStack.push(JSON.stringify(map.nodes));
+        map.nodes = JSON.parse(redoStack.pop());
+        DataStore.save();
+        renderSVG();
+      }
+
+      function switchMap(id) {
+        currentMapId = id;
+        selectedNodeId = null;
+        connectMode = false;
+        connectSourceId = null;
+        undoStack = [];
+        redoStack = [];
+        UI.renderMindMapView();
+        setTimeout(fitView, 30);
+      }
+
+      function getNodeWidth(text) {
+        return Math.max(120, Math.min(240, (text || '').length * 8.5 + 36));
+      }
+
+      function isDescendant(nodes, ancestorId, targetId) {
+        let cur = nodes.find(n => n.id === targetId);
+        while (cur && cur.parentId) {
+          if (cur.parentId === ancestorId) return true;
+          cur = nodes.find(n => n.id === cur.parentId);
+        }
+        return false;
+      }
+
+      function addChildNode() {
+        const map = getActiveMap();
+        const parent = map.nodes.find(n => n.id === selectedNodeId) || map.nodes[0];
+        if (!parent) return;
+        pushHistory();
+        const siblings = map.nodes.filter(n => n.parentId === parent.id);
+        const dir = parent.x < 0 ? -1 : 1;
+        const offsetY = (siblings.length - (siblings.length / 2)) * 70 + (siblings.length % 2 === 0 ? 40 : -40);
+        const newNode = {
+          id: DataStore.uid('n'),
+          text: 'Nhánh mới',
+          x: parent.x + dir * 220,
+          y: parent.y + (siblings.length === 0 ? 0 : offsetY),
+          parentId: parent.id,
+          color: parent.color || '#4f46e5'
+        };
+        map.nodes.push(newNode);
+        selectedNodeId = newNode.id;
+        DataStore.save();
+        renderSVG();
+        openInlineEditor(newNode.id);
+      }
+
+      function addSiblingNode() {
+        const map = getActiveMap();
+        const current = map.nodes.find(n => n.id === selectedNodeId);
+        if (!current || !current.parentId) {
+          return addChildNode();
+        }
+        pushHistory();
+        const newNode = {
+          id: DataStore.uid('n'),
+          text: 'Node ngang hàng',
+          x: current.x,
+          y: current.y + 72,
+          parentId: current.parentId,
+          color: current.color
+        };
+        map.nodes.push(newNode);
+        selectedNodeId = newNode.id;
+        DataStore.save();
+        renderSVG();
+        openInlineEditor(newNode.id);
+      }
+
+      function deleteSelectedNode() {
+        const map = getActiveMap();
+        if (!selectedNodeId) return UI.toast('Hãy chọn một node để xóa.', 'warning');
+        const node = map.nodes.find(n => n.id === selectedNodeId);
+        if (!node) return;
+        if (!node.parentId) return UI.toast('Không thể xóa node gốc!', 'danger');
+        pushHistory();
+        const toDelete = new Set([selectedNodeId]);
+        let added = true;
+        while (added) {
+          added = false;
+          map.nodes.forEach(n => {
+            if (n.parentId && toDelete.has(n.parentId) && !toDelete.has(n.id)) {
+              toDelete.add(n.id);
+              added = true;
+            }
+          });
+        }
+        map.nodes = map.nodes.filter(n => !toDelete.has(n.id));
+        selectedNodeId = null;
+        DataStore.save();
+        renderSVG();
+      }
+
+      function setNodeColor(color) {
+        if (!selectedNodeId) return UI.toast('Chọn một node trước khi đổi màu.', 'warning');
+        const map = getActiveMap();
+        const node = map.nodes.find(n => n.id === selectedNodeId);
+        if (!node) return;
+        pushHistory();
+        node.color = color;
+        DataStore.save();
+        renderSVG();
+      }
+
+      function toggleConnectMode() {
+        connectMode = !connectMode;
+        connectSourceId = null;
+        const btn = document.getElementById('mm-connect-btn');
+        const wrap = document.getElementById('mm-canvas-wrap');
+        if (btn) btn.className = connectMode ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+        if (wrap) wrap.classList.toggle('connect-mode', connectMode);
+        UI.toast(connectMode ? 'Chế độ Nối nhánh: Chọn node CHA rồi chọn node CON.' : 'Đã tắt chế độ Nối nhánh.', 'info');
+        renderSVG();
+      }
+
+      // Thuật toán Auto-Layout dạng cây cân đối 2 bên
+      function autoLayout() {
+        const map = getActiveMap();
+        const root = map.nodes.find(n => !n.parentId) || map.nodes[0];
+        if (!root) return;
+        pushHistory();
+        root.x = 0;
+        root.y = 0;
+
+        const childrenOf = (pid) => map.nodes.filter(n => n.parentId === pid);
+        const topChildren = childrenOf(root.id);
+        const rightGroup = [];
+        const leftGroup = [];
+        topChildren.forEach((c, idx) => (idx % 2 === 0 ? rightGroup : leftGroup).push(c));
+
+        function layoutSubtree(node, dir, depth, startY) {
+          const kids = childrenOf(node.id);
+          if (!kids.length) {
+            node.x = dir * depth * 230;
+            node.y = startY;
+            return startY + 78;
+          }
+          let curY = startY;
+          const childYs = [];
+          kids.forEach(k => {
+            const nextY = layoutSubtree(k, dir, depth + 1, curY);
+            childYs.push(k.y);
+            curY = nextY;
+          });
+          node.x = dir * depth * 230;
+          node.y = (childYs[0] + childYs[childYs.length - 1]) / 2;
+          return curY;
+        }
+
+        let rY = -((rightGroup.length * 100) / 2);
+        rightGroup.forEach(n => { rY = layoutSubtree(n, 1, 1, rY) + 16; });
+
+        let lY = -((leftGroup.length * 100) / 2);
+        leftGroup.forEach(n => { lY = layoutSubtree(n, -1, 1, lY) + 16; });
+
+        DataStore.save();
+        renderSVG();
+        fitView();
+        UI.toast('Đã tự động sắp xếp bố cục sơ đồ!', 'success');
+      }
+
+      function fitView() {
+        const wrap = document.getElementById('mm-canvas-wrap');
+        if (!wrap) return;
+        const map = getActiveMap();
+        if (!map.nodes.length) return;
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        map.nodes.forEach(n => {
+          const hw = getNodeWidth(n.text) / 2;
+          minX = Math.min(minX, n.x - hw);
+          maxX = Math.max(maxX, n.x + hw);
+          minY = Math.min(minY, n.y - 24);
+          maxY = Math.max(maxY, n.y + 24);
+        });
+        const w = wrap.clientWidth || 800;
+        const h = wrap.clientHeight || 500;
+        const contentW = Math.max(200, maxX - minX + 120);
+        const contentH = Math.max(200, maxY - minY + 120);
+        view.scale = Math.min(1.15, Math.max(0.35, Math.min(w / contentW, h / contentH)));
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        view.x = w / 2 - cx * view.scale;
+        view.y = h / 2 - cy * view.scale;
+        applyTransform();
+      }
+
+      function zoom(delta) {
+        const wrap = document.getElementById('mm-canvas-wrap');
+        if (!wrap) return;
+        const cx = wrap.clientWidth / 2;
+        const cy = wrap.clientHeight / 2;
+        const oldScale = view.scale;
+        view.scale = Math.min(2.2, Math.max(0.25, view.scale + delta));
+        view.x = cx - (cx - view.x) * (view.scale / oldScale);
+        view.y = cy - (cy - view.y) * (view.scale / oldScale);
+        applyTransform();
+      }
+
+      function applyTransform() {
+        const vp = document.getElementById('mm-viewport');
+        if (vp) vp.setAttribute('transform', `translate(${view.x}, ${view.y}) scale(${view.scale})`);
+      }
+
+      function buildBezierPath(p, c) {
+        const dx = (c.x - p.x) * 0.5;
+        return `M ${p.x} ${p.y} C ${p.x + dx} ${p.y}, ${c.x - dx} ${c.y}, ${c.x} ${c.y}`;
+      }
+
+      function renderSVG() {
+        const edgesG = document.getElementById('mm-edges');
+        const nodesG = document.getElementById('mm-nodes');
+        if (!edgesG || !nodesG) return;
+        const map = getActiveMap();
+
+        // Render Cubic Bézier edges
+        let edgesHTML = '';
+        map.nodes.forEach(n => {
+          if (!n.parentId) return;
+          const p = map.nodes.find(x => x.id === n.parentId);
+          if (!p) return;
+          edgesHTML += `<path d="${buildBezierPath(p, n)}" fill="none" stroke="${n.color || '#64748b'}" stroke-width="2.5" stroke-opacity="0.75" />`;
+        });
+        edgesG.innerHTML = edgesHTML;
+
+        // Render Nodes
+        let nodesHTML = '';
+        map.nodes.forEach(n => {
+          const w = getNodeWidth(n.text);
+          const h = n.parentId ? 42 : 50;
+          const rx = n.parentId ? 10 : 14;
+          const isSel = n.id === selectedNodeId;
+          const isSrc = n.id === connectSourceId;
+          const cls = `mm-node ${isSel ? 'selected' : ''} ${isSrc ? 'connect-source' : ''}`;
+          const escaped = escapeHTML(n.text);
+          nodesHTML += `
+            <g class="${cls}" data-id="${n.id}" transform="translate(${n.x}, ${n.y})">
+              <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${rx}" fill="${n.color || '#4f46e5'}" />
+              <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-size="${n.parentId ? 13.5 : 15}" font-weight="${n.parentId ? 600 : 700}" pointer-events="none">${escaped}</text>
+            </g>
+          `;
+        });
+        nodesG.innerHTML = nodesHTML;
+        applyTransform();
+      }
+
+      function openInlineEditor(nodeId) {
+        const wrap = document.getElementById('mm-canvas-wrap');
+        const map = getActiveMap();
+        const node = map.nodes.find(n => n.id === nodeId);
+        if (!wrap || !node) return;
+
+        const existing = wrap.querySelector('.mm-inline-editor');
+        if (existing) existing.remove();
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'mm-inline-editor';
+        input.value = node.text;
+        const screenX = node.x * view.scale + view.x;
+        const screenY = node.y * view.scale + view.y;
+        input.style.left = `${Math.max(10, screenX - 80)}px`;
+        input.style.top = `${Math.max(10, screenY - 20)}px`;
+        wrap.appendChild(input);
+        input.focus();
+        input.select();
+
+        const commit = () => {
+          const val = input.value.trim();
+          if (val && val !== node.text) {
+            pushHistory();
+            node.text = val;
+            DataStore.save();
+            renderSVG();
+          }
+          input.remove();
+        };
+        input.addEventListener('blur', commit);
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+          if (e.key === 'Escape') { input.remove(); }
+        });
+      }
+
+      function bindCanvasEvents() {
+        const wrap = document.getElementById('mm-canvas-wrap');
+        const svg = document.getElementById('mm-svg');
+        if (!wrap || !svg) return;
+
+        const getPoint = (e) => {
+          const rect = wrap.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          return { x: clientX - rect.left, y: clientY - rect.top };
+        };
+
+        const onDown = (e) => {
+          if (e.target.classList && e.target.classList.contains('mm-inline-editor')) return;
+          const nodeEl = e.target.closest('.mm-node');
+          const pt = getPoint(e);
+
+          if (nodeEl) {
+            const id = nodeEl.getAttribute('data-id');
+            const map = getActiveMap();
+            if (connectMode) {
+              if (!connectSourceId) {
+                connectSourceId = id;
+                UI.toast('Đã chọn node CHA. Hãy chọn node CON cần nối.', 'info');
+                renderSVG();
+              } else if (connectSourceId !== id) {
+                const target = map.nodes.find(n => n.id === id);
+                if (!target.parentId) {
+                  UI.toast('Không thể biến node gốc thành node con!', 'danger');
+                } else if (isDescendant(map.nodes, id, connectSourceId)) {
+                  UI.toast('Không thể tạo vòng lặp cha-con!', 'danger');
+                } else {
+                  pushHistory();
+                  target.parentId = connectSourceId;
+                  DataStore.save();
+                  UI.toast('Đã cập nhật liên kết nhánh!', 'success');
+                }
+                connectSourceId = null;
+                renderSVG();
+              }
+              return;
+            }
+            selectedNodeId = id;
+            const node = map.nodes.find(n => n.id === id);
+            draggingNode = node;
+            dragStart = pt;
+            nodeStart = { x: node.x, y: node.y };
+            renderSVG();
+          } else {
+            selectedNodeId = null;
+            panning = true;
+            dragStart = { x: pt.x - view.x, y: pt.y - view.y };
+            wrap.classList.add('panning');
+            renderSVG();
+          }
+        };
+
+        const onMove = (e) => {
+          if (!draggingNode && !panning) return;
+          const pt = getPoint(e);
+          if (draggingNode) {
+            draggingNode.x = nodeStart.x + (pt.x - dragStart.x) / view.scale;
+            draggingNode.y = nodeStart.y + (pt.y - dragStart.y) / view.scale;
+            renderSVG();
+          } else if (panning) {
+            view.x = pt.x - dragStart.x;
+            view.y = pt.y - dragStart.y;
+            applyTransform();
+          }
+        };
+
+        const onUp = () => {
+          if (draggingNode) {
+            DataStore.save();
+            draggingNode = null;
+          }
+          if (panning) {
+            panning = false;
+            wrap.classList.remove('panning');
+          }
+        };
+
+        svg.addEventListener('mousedown', onDown);
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+
+        svg.addEventListener('touchstart', onDown, { passive: true });
+        window.addEventListener('touchmove', onMove, { passive: true });
+        window.addEventListener('touchend', onUp);
+
+        svg.addEventListener('dblclick', (e) => {
+          const nodeEl = e.target.closest('.mm-node');
+          if (nodeEl) openInlineEditor(nodeEl.getAttribute('data-id'));
+        });
+
+        wrap.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          zoom(e.deltaY < 0 ? 0.1 : -0.1);
+        }, { passive: false });
+      }
+
+      // Tạo chuỗi SVG độc lập có nhúng style và kích thước vừa khít
+      function generateStandaloneSVG() {
+        const map = getActiveMap();
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        map.nodes.forEach(n => {
+          const hw = getNodeWidth(n.text) / 2;
+          minX = Math.min(minX, n.x - hw);
+          maxX = Math.max(maxX, n.x + hw);
+          minY = Math.min(minY, n.y - 30);
+          maxY = Math.max(maxY, n.y + 30);
+        });
+        const pad = 50;
+        const vbX = Math.floor(minX - pad);
+        const vbY = Math.floor(minY - pad);
+        const vbW = Math.ceil(maxX - minX + pad * 2);
+        const vbH = Math.ceil(maxY - minY + pad * 2);
+
+        let edges = '';
+        map.nodes.forEach(n => {
+          if (!n.parentId) return;
+          const p = map.nodes.find(x => x.id === n.parentId);
+          if (p) edges += `<path d="${buildBezierPath(p, n)}" fill="none" stroke="${n.color || '#64748b'}" stroke-width="2.5" stroke-opacity="0.8"/>`;
+        });
+        let nodes = '';
+        map.nodes.forEach(n => {
+          const w = getNodeWidth(n.text);
+          const h = n.parentId ? 42 : 50;
+          const rx = n.parentId ? 10 : 14;
+          nodes += `<g transform="translate(${n.x},${n.y})">
+            <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${rx}" fill="${n.color || '#4f46e5'}"/>
+            <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="${n.parentId ? 13.5 : 15}" font-weight="${n.parentId ? 600 : 700}">${escapeHTML(n.text)}</text>
+          </g>`;
+        });
+
+        const bg = document.documentElement.getAttribute('data-theme') === 'dark' ? '#0f172a' : '#ffffff';
+        const svgStr = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${vbW}" height="${vbH}" viewBox="${vbX} ${vbY} ${vbW} ${vbH}">
+  <rect x="${vbX}" y="${vbY}" width="${vbW}" height="${vbH}" fill="${bg}"/>
+  <g>${edges}</g>
+  <g>${nodes}</g>
+</svg>`;
+        return { svgStr, width: vbW, height: vbH, title: map.title };
+      }
+
+      function exportSVG() {
+        const { svgStr, title } = generateStandaloneSVG();
+        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${slugify(title)}.svg`;
+        a.click();
+        URL.revokeObjectURL(url);
+        UI.toast('Đã xuất file vector SVG!', 'success');
+      }
+
+      function exportPNG() {
+        const { svgStr, width, height, title } = generateStandaloneSVG();
+        const img = new Image();
+        const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        img.onload = () => {
+          const scale = 2; // Chất lượng cao Retina 2x
+          const canvas = document.createElement('canvas');
+          canvas.width = width * scale;
+          canvas.height = height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.scale(scale, scale);
+          ctx.drawImage(img, 0, 0);
+          URL.revokeObjectURL(url);
+          const pngUrl = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = `${slugify(title)}.png`;
+          a.click();
+          UI.toast('Đã xuất ảnh PNG chất lượng cao!', 'success');
+        };
+        img.src = url;
+      }
+
+      function exportJSON() {
+        const map = getActiveMap();
+        const blob = new Blob([JSON.stringify(map, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${slugify(map.title)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        UI.toast('Đã xuất dữ liệu Mind Map JSON!', 'success');
+      }
+
+      function importJSON(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            if (!parsed.title || !Array.isArray(parsed.nodes)) throw new Error('File Mind Map JSON không hợp lệ.');
+            parsed.id = DataStore.uid('mm');
+            DataStore.getState().mindmaps.push(parsed);
+            DataStore.save();
+            switchMap(parsed.id);
+            UI.toast(`Đã nhập sơ đồ "${parsed.title}"!`, 'success');
+          } catch (err) {
+            UI.toast('Lỗi nhập Mind Map: ' + err.message, 'danger');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      return {
+        COLORS,
+        getActiveMap,
+        switchMap,
+        addChildNode,
+        addSiblingNode,
+        deleteSelectedNode,
+        setNodeColor,
+        toggleConnectMode,
+        autoLayout,
+        fitView,
+        zoom,
+        undo,
+        redo,
+        renderSVG,
+        bindCanvasEvents,
+        exportSVG,
+        exportPNG,
+        exportJSON,
+        importJSON
+      };
+    })();
+
+    /* ==========================================================================
+       HELPER UTILITIES
+       ========================================================================== */
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function slugify(str) {
+      return String(str || 'mindmap').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mindmap';
+    }
+
+    /* ==========================================================================
+       MODULE 5: UI CONTROLLER (Routing, Views, Modals, Shortcuts)
+       ========================================================================== */
+    const UI = (() => {
+      let currentView = 'dashboard';
+
+      // Flashcards UI state
+      let fcSession = null; // { deckId, queue, index, flipped }
+      let fcManageDeckId = null;
+
+      // Quiz Builder UI state
+      let quizEditId = null;
+
+      function init() {
+        applyTheme(DataStore.getTheme());
+        updateDueBadge();
+        navigate('dashboard');
+
+        document.getElementById('global-import-input').addEventListener('change', (e) => {
+          if (e.target.files[0]) DataStore.importAllJSON(e.target.files[0]);
+          e.target.value = '';
+        });
+        document.getElementById('mm-import-input').addEventListener('change', (e) => {
+          if (e.target.files[0]) MindMapEngine.importJSON(e.target.files[0]);
+          e.target.value = '';
+        });
+
+        // Global Keyboard Shortcuts
+        document.addEventListener('keydown', (e) => {
+          if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+
+          if (currentView === 'flashcards' && fcSession) {
+            if (e.code === 'Space') {
+              e.preventDefault();
+              flipFlashcard();
+            } else if (fcSession.flipped && ['1', '2', '3', '4'].includes(e.key)) {
+              e.preventDefault();
+              rateFlashcard(Number(e.key) - 1);
+            }
+          } else if (currentView === 'mindmap') {
+            if (e.key === 'Tab') { e.preventDefault(); MindMapEngine.addChildNode(); }
+            else if (e.key === 'Enter') { e.preventDefault(); MindMapEngine.addSiblingNode(); }
+            else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); MindMapEngine.deleteSelectedNode(); }
+            else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); MindMapEngine.undo(); }
+            else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); MindMapEngine.redo(); }
+          }
+        });
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        DataStore.setTheme(theme);
+        const btn = document.getElementById('theme-toggle-btn');
+        if (btn) btn.textContent = theme === 'dark' ? '☀️ Chế độ sáng' : '🌙 Chế độ tối';
+      }
+
+      function toggleTheme() {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      }
+
+      function toggleSidebar(open) {
+        document.getElementById('sidebar').classList.toggle('open', open);
+        document.getElementById('sidebar-overlay').classList.toggle('open', open);
+      }
+
+      function updateDueBadge() {
+        const due = SM2Engine.getTotalDueCount();
+        const badge = document.getElementById('nav-due-badge');
+        if (badge) {
+          badge.textContent = due;
+          badge.style.display = due > 0 ? 'inline-block' : 'none';
+        }
+      }
+
+      function toast(msg, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => { el.remove(); }, 3200);
+      }
+
+      function openModal(title, bodyHTML, footerHTML = '') {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = bodyHTML;
+        document.getElementById('modal-footer').innerHTML = footerHTML;
+        document.getElementById('modal-backdrop').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('modal-backdrop').classList.remove('open');
+      }
+
+      function navigate(view) {
+        QuizEngine.stopTimer();
+        currentView = view;
+        toggleSidebar(false);
+        document.querySelectorAll('.nav-item').forEach(el => {
+          el.classList.toggle('active', el.getAttribute('data-view') === view);
+        });
+        renderCurrentView();
+      }
+
+      function renderCurrentView() {
+        const root = document.getElementById('view-root');
+        const titleEl = document.getElementById('topbar-title');
+        const actionsEl = document.getElementById('topbar-actions');
+        root.classList.remove('no-padding');
+        actionsEl.innerHTML = '';
+
+        if (currentView === 'dashboard') {
+          titleEl.textContent = 'Tổng quan & Lộ trình';
+          renderDashboard(root, actionsEl);
+        } else if (currentView === 'flashcards') {
+          titleEl.textContent = 'Language Flashcards (SM-2)';
+          renderFlashcardsView();
+        } else if (currentView === 'quiz') {
+          titleEl.textContent = 'Quiz Builder & Kiểm tra';
+          renderQuizView();
+        } else if (currentView === 'mindmap') {
+          titleEl.textContent = 'Mind Map Designer';
+          root.classList.add('no-padding');
+          renderMindMapView();
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         VIEW 1: DASHBOARD & ROADMAP
+         ------------------------------------------------------------------------ */
+      function renderDashboard(root, actionsEl) {
+        const state = DataStore.getState();
+        const dueCount = SM2Engine.getTotalDueCount();
+        const avgQuiz = state.quizHistory.length
+          ? Math.round(state.quizHistory.reduce((s, h) => s + h.percent, 0) / state.quizHistory.length)
+          : 0;
+
+        actionsEl.innerHTML = `
+          <button class="btn btn-secondary btn-sm" onclick="DataStore.exportAllJSON()">⬇ Sao lưu JSON</button>
+          <button class="btn btn-primary btn-sm" onclick="document.getElementById('global-import-input').click()">⬆ Khôi phục JSON</button>
+        `;
+
+        root.innerHTML = `
+          <div class="grid grid-4" style="margin-bottom:22px;">
+            <div class="card stat-card">
+              <div class="stat-icon" style="background:var(--primary-soft); color:var(--primary)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+              </div>
+              <div>
+                <div class="stat-val">${dueCount}</div>
+                <div class="stat-label">Thẻ đến hạn ôn hôm nay</div>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-icon" style="background:var(--success-soft); color:var(--success)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <div class="stat-val">${avgQuiz}%</div>
+                <div class="stat-label">Tỷ lệ đúng Quiz trung bình</div>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-icon" style="background:var(--info-soft); color:var(--info)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M14.2 9.8L17.5 6.5M9.8 14.2L6.5 17.5"/></svg>
+              </div>
+              <div>
+                <div class="stat-val">${state.mindmaps.length}</div>
+                <div class="stat-label">Mind Map đã tạo</div>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-icon" style="background:var(--warning-soft); color:var(--warning)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c.5 4.5-3 6.5-3 10a5 5 0 0 0 10 0c0-4.5-4-6-4-10-1 1.5-2 2.5-3 0z"/></svg>
+              </div>
+              <div>
+                <div class="stat-val">${state.meta.streak || 1} ngày</div>
+                <div class="stat-label">Chuỗi ngày học (Streak)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:22px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Lộ trình 4 Giai đoạn Phát triển Hệ thống</div>
+                <div style="font-size:0.84rem; color:var(--text-muted)">Kiến trúc tách lớp thuần Vanilla JS chạy 100% offline.</div>
+              </div>
+              <span class="badge badge-success">✓ Hoàn thiện 4/4 Engine</span>
+            </div>
+            <div class="roadmap-grid">
+              <div class="roadmap-step">
+                <div class="roadmap-phase">Giai đoạn 1 • Core Engine</div>
+                <div class="roadmap-title">DataStore & UI Controller</div>
+                <div class="roadmap-desc">Quản lý trạng thái tập trung, lưu trữ offline qua localStorage, hỗ trợ Dark/Light mode và Sao lưu/Khôi phục JSON.</div>
+              </div>
+              <div class="roadmap-step">
+                <div class="roadmap-phase">Giai đoạn 2 • SM-2 Engine</div>
+                <div class="roadmap-title">Language Flashcards</div>
+                <div class="roadmap-desc">Thuật toán lặp lại ngắt quãng SuperMemo-2 (EF ≥ 1.3), hiệu ứng lật thẻ 3D, phát âm Web Speech API và phím tắt.</div>
+              </div>
+              <div class="roadmap-step">
+                <div class="roadmap-phase">Giai đoạn 3 • Quiz Engine</div>
+                <div class="roadmap-title">Quiz Builder & Runner</div>
+                <div class="roadmap-desc">Trình tạo bộ đề trắc nghiệm 4 đáp án kèm giải thích, trộn câu hỏi, đếm ngược, chấm thang 10 và lưu lịch sử.</div>
+              </div>
+              <div class="roadmap-step">
+                <div class="roadmap-phase">Giai đoạn 4 • Graph Engine</div>
+                <div class="roadmap-title">Mind Map Designer</div>
+                <div class="roadmap-desc">Canvas SVG kéo thả tự do, Pan/Zoom, nối nhánh Bézier, Auto-Layout, Undo/Redo và xuất PNG/SVG/JSON.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header"><div class="card-title">Truy cập nhanh</div></div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <button class="btn btn-primary" onclick="UI.navigate('flashcards')">📚 Ôn tập Flashcards (${dueCount} thẻ đến hạn)</button>
+                <button class="btn btn-secondary" onclick="UI.navigate('quiz')">📝 Tạo & Làm bài Quiz</button>
+                <button class="btn btn-secondary" onclick="UI.navigate('mindmap')">🧠 Mở Mind Map Designer</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">Lịch sử làm Quiz gần đây</div></div>
+              ${state.quizHistory.length === 0
+                ? '<div style="color:var(--text-muted); font-size:0.88rem;">Chưa có lịch sử làm bài.</div>'
+                : state.quizHistory.slice(0, 4).map(h => `
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+                    <div>
+                      <div style="font-weight:600; font-size:0.9rem;">${escapeHTML(h.quizTitle)}</div>
+                      <div style="font-size:0.76rem; color:var(--text-muted);">${new Date(h.date).toLocaleString('vi-VN')}</div>
+                    </div>
+                    <span class="badge ${h.score10 >= 8 ? 'badge-success' : h.score10 >= 5 ? 'badge-warning' : 'badge-danger'}">${h.score10}/10 (${h.percent}%)</span>
+                  </div>
+                `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      /* ------------------------------------------------------------------------
+         VIEW 2: LANGUAGE FLASHCARDS (SM-2)
+         ------------------------------------------------------------------------ */
+      function renderFlashcardsView() {
+        const root = document.getElementById('view-root');
+        const actionsEl = document.getElementById('topbar-actions');
+        const state = DataStore.getState();
+
+        // Mode A: Reviewing session
+        if (fcSession) {
+          actionsEl.innerHTML = `<button class="btn btn-secondary btn-sm" onclick="UI.exitFlashcardSession()">← Thoát ôn tập</button>`;
+          if (fcSession.index >= fcSession.queue.length) {
+            root.innerHTML = `
+              <div class="card" style="max-width:520px; margin:40px auto; text-align:center; padding:36px;">
+                <div style="font-size:3rem; margin-bottom:10px;">🎉</div>
+                <h2 style="margin-bottom:8px;">Hoàn thành phiên ôn tập!</h2>
+                <p style="color:var(--text-muted); margin-bottom:20px;">Bạn đã ôn xong toàn bộ thẻ đến hạn trong bộ thẻ này.</p>
+                <button class="btn btn-primary" onclick="UI.exitFlashcardSession()">Quay lại danh sách bộ thẻ</button>
+              </div>
+            `;
+            return;
+          }
+          const card = fcSession.queue[fcSession.index];
+          root.innerHTML = `
+            <div class="flashcard-stage">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:0.86rem; color:var(--text-muted);">
+                <span>Thẻ ${fcSession.index + 1} / ${fcSession.queue.length}</span>
+                <span>EF: <strong>${(card.ef || 2.5).toFixed(2)}</strong> • Lặp: <strong>${card.reps || 0}</strong></span>
+              </div>
+              <div class="flashcard-3d ${fcSession.flipped ? 'flipped' : ''}" onclick="UI.flipFlashcard()">
+                <div class="flashcard-face">
+                  <span class="badge badge-primary" style="margin-bottom:14px;">Mặt trước • Nhấn Space để lật</span>
+                  <div class="fc-word">${escapeHTML(card.front)}</div>
+                  <div class="fc-ipa">${escapeHTML(card.ipa || '')}</div>
+                  <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); SM2Engine.speak('${escapeHTML(card.front).replace(/'/g, "\\'")}')">🔊 Phát âm (EN)</button>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <span class="badge badge-success" style="margin-bottom:12px;">Nghĩa & Ví dụ</span>
+                  <div class="fc-meaning">${escapeHTML(card.back)}</div>
+                  ${card.example ? `<div class="fc-example">"${escapeHTML(card.example)}"</div>` : ''}
+                  <button class="btn btn-ghost btn-sm" style="margin-top:12px;" onclick="event.stopPropagation(); SM2Engine.speak('${escapeHTML(card.example || card.front).replace(/'/g, "\\'")}')">🔊 Nghe câu ví dụ</button>
+                </div>
+              </div>
+
+              ${fcSession.flipped ? `
+                <div class="sm2-actions">
+                  <button class="sm2-btn sm2-again" onclick="UI.rateFlashcard(0)">
+                    <span class="sm2-label">1. Quên</span>
+                    <span class="sm2-time">${SM2Engine.formatInterval(card, 0)}</span>
+                  </button>
+                  <button class="sm2-btn sm2-hard" onclick="UI.rateFlashcard(1)">
+                    <span class="sm2-label">2. Khó</span>
+                    <span class="sm2-time">${SM2Engine.formatInterval(card, 1)}</span>
+                  </button>
+                  <button class="sm2-btn sm2-good" onclick="UI.rateFlashcard(2)">
+                    <span class="sm2-label">3. Tốt</span>
+                    <span class="sm2-time">${SM2Engine.formatInterval(card, 2)}</span>
+                  </button>
+                  <button class="sm2-btn sm2-easy" onclick="UI.rateFlashcard(3)">
+                    <span class="sm2-label">4. Dễ</span>
+                    <span class="sm2-time">${SM2Engine.formatInterval(card, 3)}</span>
+                  </button>
+                </div>
+              ` : `
+                <div style="text-align:center; margin-top:20px;">
+                  <button class="btn btn-primary" onclick="UI.flipFlashcard()">Lật thẻ xem đáp án (Space)</button>
+                </div>
+              `}
+            </div>
+          `;
+          return;
+        }
+
+        // Mode B: Managing cards inside a Deck
+        if (fcManageDeckId) {
+          const deck = state.decks.find(d => d.id === fcManageDeckId);
+          if (!deck) { fcManageDeckId = null; return renderFlashcardsView(); }
+          actionsEl.innerHTML = `
+            <button class="btn btn-secondary btn-sm" onclick="UI.closeManageDeck()">← Danh sách Deck</button>
+            <button class="btn btn-primary btn-sm" onclick="UI.openCardModal('${deck.id}')">+ Thêm thẻ mới</button>
+          `;
+          root.innerHTML = `
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">${escapeHTML(deck.name)}</div>
+                  <div style="font-size:0.84rem; color:var(--text-muted);">${deck.cards.length} thẻ từ vựng</div>
+                </div>
+                <button class="btn btn-success btn-sm" onclick="UI.startFlashcardSession('${deck.id}')">▶ Ôn tập ngay</button>
+              </div>
+              ${deck.cards.length === 0 ? '<p style="color:var(--text-muted)">Chưa có thẻ nào.</p>' : deck.cards.map(c => `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+                  <div>
+                    <div style="font-weight:700;">${escapeHTML(c.front)} <span style="font-weight:400; color:var(--primary); font-family:monospace;">${escapeHTML(c.ipa || '')}</span></div>
+                    <div style="font-size:0.88rem; color:var(--success);">${escapeHTML(c.back)}</div>
+                    <div style="font-size:0.78rem; color:var(--text-muted);">EF: ${(c.ef||2.5).toFixed(2)} • Ôn lại: ${new Date(c.dueDate || Date.now()).toLocaleDateString('vi-VN')}</div>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn btn-ghost btn-sm" onclick="SM2Engine.speak('${escapeHTML(c.front).replace(/'/g, "\\'")}')">🔊</button>
+                    <button class="btn btn-secondary btn-sm" onclick="UI.openCardModal('${deck.id}', '${c.id}')">Sửa</button>
+                    <button class="btn btn-danger btn-sm" onclick="UI.deleteCard('${deck.id}', '${c.id}')">Xóa</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          return;
+        }
+
+        // Mode C: Deck list
+        actionsEl.innerHTML = `<button class="btn btn-primary btn-sm" onclick="UI.openDeckModal()">+ Tạo bộ thẻ mới</button>`;
+        root.innerHTML = `
+          <div class="grid grid-2">
+            ${state.decks.map(d => {
+              const due = SM2Engine.getDueCards(d).length;
+              return `
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">${escapeHTML(d.name)}</div>
+                    <span class="badge ${due > 0 ? 'badge-warning' : 'badge-success'}">${due} đến hạn</span>
+                  </div>
+                  <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px;">${escapeHTML(d.desc || 'Không có mô tả')}</p>
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <span style="font-size:0.82rem; color:var(--text-muted);">Tổng: <strong>${d.cards.length}</strong> thẻ</span>
+                    <div style="display:flex; gap:6px;">
+                      <button class="btn btn-primary btn-sm" onclick="UI.startFlashcardSession('${d.id}')">▶ Học ngay</button>
+                      <button class="btn btn-secondary btn-sm" onclick="UI.openManageDeck('${d.id}')">Quản lý thẻ</button>
+                      <button class="btn btn-ghost btn-sm" onclick="UI.openDeckModal('${d.id}')">✏️</button>
+                      <button class="btn btn-danger btn-sm" onclick="UI.deleteDeck('${d.id}')">🗑</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function startFlashcardSession(deckId) {
+        const deck = DataStore.getState().decks.find(d => d.id === deckId);
+        if (!deck || !deck.cards.length) return toast('Bộ thẻ chưa có thẻ nào!', 'warning');
+        let due = SM2Engine.getDueCards(deck);
+        if (!due.length) {
+          toast('Không có thẻ đến hạn, mở chế độ ôn tập tự do toàn bộ thẻ.', 'info');
+          due = [...deck.cards];
+        }
+        fcSession = { deckId, queue: due, index: 0, flipped: false };
+        renderFlashcardsView();
+      }
+      function flipFlashcard() {
+        if (!fcSession) return;
+        fcSession.flipped = !fcSession.flipped;
+        renderFlashcardsView();
+      }
+      function rateFlashcard(rating) {
+        if (!fcSession) return;
+        const card = fcSession.queue[fcSession.index];
+        const next = SM2Engine.calculateNext(card, rating);
+        Object.assign(card, next);
+        if (rating === 0) {
+          // Nếu quên, đẩy lại cuối hàng đợi phiên hiện tại
+          fcSession.queue.push(card);
+        }
+        DataStore.recordStudyActivity();
+        updateDueBadge();
+        fcSession.index += 1;
+        fcSession.flipped = false;
+        renderFlashcardsView();
+      }
+      function exitFlashcardSession() { fcSession = null; renderFlashcardsView(); }
+      function openManageDeck(id) { fcManageDeckId = id; renderFlashcardsView(); }
+      function closeManageDeck() { fcManageDeckId = null; renderFlashcardsView(); }
+
+      function openDeckModal(deckId = null) {
+        const deck = deckId ? DataStore.getState().decks.find(d => d.id === deckId) : null;
+        openModal(
+          deck ? 'Chỉnh sửa bộ thẻ' : 'Tạo bộ thẻ mới',
+          `
+            <div class="form-group">
+              <label class="form-label">Tên bộ thẻ</label>
+              <input id="m-deck-name" class="input" value="${escapeHTML(deck?.name || '')}" placeholder="VD: Tiếng Anh Giao Tiếp" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mô tả</label>
+              <textarea id="m-deck-desc" class="textarea" placeholder="Mô tả ngắn gọn...">${escapeHTML(deck?.desc || '')}</textarea>
+            </div>
+          `,
+          `
+            <button class="btn btn-secondary" onclick="UI.closeModal()">Hủy</button>
+            <button class="btn btn-primary" onclick="UI.saveDeck('${deckId || ''}')">Lưu bộ thẻ</button>
+          `
+        );
+      }
+
+      function saveDeck(deckId) {
+        const name = document.getElementById('m-deck-name').value.trim();
+        const desc = document.getElementById('m-deck-desc').value.trim();
+        if (!name) return toast('Vui lòng nhập tên bộ thẻ.', 'warning');
+        const decks = DataStore.getState().decks;
+        if (deckId) {
+          const d = decks.find(x => x.id === deckId);
+          if (d) { d.name = name; d.desc = desc; }
+        } else {
+          decks.push({ id: DataStore.uid('deck'), name, desc, cards: [] });
+        }
+        DataStore.save();
+        closeModal();
+        renderFlashcardsView();
+        toast('Đã lưu bộ thẻ!', 'success');
+      }
+
+      function deleteDeck(deckId) {
+        const state = DataStore.getState();
+        state.decks = state.decks.filter(d => d.id !== deckId);
+        DataStore.save();
+        updateDueBadge();
+        renderFlashcardsView();
+        toast('Đã xóa bộ thẻ.', 'info');
+      }
+
+      function openCardModal(deckId, cardId = null) {
+        const deck = DataStore.getState().decks.find(d => d.id === deckId);
+        const card = cardId ? deck.cards.find(c => c.id === cardId) : null;
+        openModal(
+          card ? 'Sửa thẻ từ vựng' : 'Thêm thẻ từ vựng mới',
+          `
+            <div class="form-group"><label class="form-label">Mặt trước (Từ vựng)</label><input id="m-fc-front" class="input" value="${escapeHTML(card?.front || '')}" /></div>
+            <div class="form-group"><label class="form-label">Phiên âm IPA</label><input id="m-fc-ipa" class="input" value="${escapeHTML(card?.ipa || '')}" placeholder="/.../" /></div>
+            <div class="form-group"><label class="form-label">Mặt sau (Nghĩa tiếng Việt)</label><input id="m-fc-back" class="input" value="${escapeHTML(card?.back || '')}" /></div>
+            <div class="form-group"><label class="form-label">Câu ví dụ</label><textarea id="m-fc-ex" class="textarea">${escapeHTML(card?.example || '')}</textarea></div>
+          `,
+          `
+            <button class="btn btn-secondary" onclick="UI.closeModal()">Hủy</button>
+            <button class="btn btn-primary" onclick="UI.saveCard('${deckId}', '${cardId || ''}')">Lưu thẻ</button>
+          `
+        );
+      }
+
+      function saveCard(deckId, cardId) {
+        const front = document.getElementById('m-fc-front').value.trim();
+        const ipa = document.getElementById('m-fc-ipa').value.trim();
+        const back = document.getElementById('m-fc-back').value.trim();
+        const example = document.getElementById('m-fc-ex').value.trim();
+        if (!front || !back) return toast('Cần nhập Mặt trước và Mặt sau.', 'warning');
+        const deck = DataStore.getState().decks.find(d => d.id === deckId);
+        if (cardId) {
+          const c = deck.cards.find(x => x.id === cardId);
+          if (c) Object.assign(c, { front, ipa, back, example });
+        } else {
+          deck.cards.push({ id: DataStore.uid('fc'), front, ipa, back, example, ef: 2.5, interval: 0, reps: 0, dueDate: Date.now() });
+        }
+        DataStore.save();
+        updateDueBadge();
+        closeModal();
+        renderFlashcardsView();
+        toast('Đã lưu thẻ!', 'success');
+      }
+
+      function deleteCard(deckId, cardId) {
+        const deck = DataStore.getState().decks.find(d => d.id === deckId);
+        deck.cards = deck.cards.filter(c => c.id !== cardId);
+        DataStore.save();
+        updateDueBadge();
+        renderFlashcardsView();
+        toast('Đã xóa thẻ.', 'info');
+      }
+
+      /* ------------------------------------------------------------------------
+         VIEW 3: QUIZ BUILDER & RUNNER
+         ------------------------------------------------------------------------ */
+      function renderQuizView() {
+        const root = document.getElementById('view-root');
+        const actionsEl = document.getElementById('topbar-actions');
+        const state = DataStore.getState();
+        const runner = QuizEngine.getRunner();
+
+        // Mode A: Quiz Runner (Taking or Reviewing Result)
+        if (runner) {
+          actionsEl.innerHTML = `<button class="btn btn-secondary btn-sm" onclick="QuizEngine.exitRunner()">← Thoát bài thi</button>`;
+          if (runner.finished) {
+            const r = runner.result;
+            root.innerHTML = `
+              <div class="card" style="max-width:740px; margin:0 auto 20px; text-align:center;">
+                <span class="badge ${r.score10 >= 8 ? 'badge-success' : r.score10 >= 5 ? 'badge-warning' : 'badge-danger'}" style="margin-bottom:8px;">Xếp loại: ${r.grade}</span>
+                <h2 style="font-size:2.2rem; font-weight:800; margin-bottom:4px;">${r.score10} / 10 điểm</h2>
+                <p style="color:var(--text-muted); margin-bottom:16px;">Đúng <strong>${r.correct}/${r.total}</strong> câu (${r.percent}%)</p>
+                <button class="btn btn-primary" onclick="QuizEngine.exitRunner()">Quay lại danh sách Quiz</button>
+              </div>
+              <div style="max-width:740px; margin:0 auto; display:flex; flex-direction:column; gap:14px;">
+                ${runner.questions.map((q, idx) => {
+                  const userAns = runner.answers[idx];
+                  const isRight = userAns === q.correctIndex;
+                  return `
+                    <div class="card" style="border-left:4px solid ${isRight ? 'var(--success)' : 'var(--danger)'};">
+                      <div style="font-weight:700; margin-bottom:8px;">Câu ${idx + 1}: ${escapeHTML(q.text)}</div>
+                      <div style="font-size:0.88rem; margin-bottom:6px;">
+                        Đáp án của bạn: <strong style="color:${isRight ? 'var(--success)' : 'var(--danger)'}">${userAns !== null ? escapeHTML(q.options[userAns]) : 'Chưa chọn'}</strong>
+                      </div>
+                      ${!isRight ? `<div style="font-size:0.88rem; margin-bottom:6px;">Đáp án đúng: <strong style="color:var(--success)">${escapeHTML(q.options[q.correctIndex])}</strong></div>` : ''}
+                      ${q.explanation ? `<div style="font-size:0.84rem; color:var(--text-muted); background:var(--bg-surface-alt); padding:10px; border-radius:8px; margin-top:8px;">💡 <strong>Giải thích:</strong> ${escapeHTML(q.explanation)}</div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `;
+            return;
+          }
+
+          const q = runner.questions[runner.currentIndex];
+          const pct = Math.round(((runner.currentIndex + 1) / runner.questions.length) * 100);
+          root.innerHTML = `
+            <div class="card" style="max-width:700px; margin:0 auto;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span style="font-weight:700;">Câu ${runner.currentIndex + 1} / ${runner.questions.length}</span>
+                <span class="badge badge-warning">⏱ <span id="quiz-timer-display">${QuizEngine.formatTime(runner.remainingSec)}</span></span>
+              </div>
+              <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+              <h3 style="font-size:1.15rem; margin-bottom:18px;">${escapeHTML(q.text)}</h3>
+              <div>
+                ${q.options.map((opt, oIdx) => `
+                  <button class="quiz-option ${runner.answers[runner.currentIndex] === oIdx ? 'selected' : ''}" onclick="QuizEngine.selectAnswer(${runner.currentIndex}, ${oIdx})">
+                    <span class="quiz-option-letter">${String.fromCharCode(65 + oIdx)}</span>
+                    <span>${escapeHTML(opt)}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:20px;">
+                <button class="btn btn-secondary" ${runner.currentIndex === 0 ? 'disabled' : ''} onclick="QuizEngine.getRunner().currentIndex--; UI.renderQuizView()">← Câu trước</button>
+                ${runner.currentIndex < runner.questions.length - 1
+                  ? `<button class="btn btn-primary" onclick="QuizEngine.getRunner().currentIndex++; UI.renderQuizView()">Câu tiếp →</button>`
+                  : `<button class="btn btn-success" onclick="QuizEngine.submitQuiz()">✓ Nộp bài & Chấm điểm</button>`}
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // Mode B: Quiz Builder (Editing questions of a Quiz)
+        if (quizEditId) {
+          const quiz = state.quizzes.find(q => q.id === quizEditId);
+          if (!quiz) { quizEditId = null; return renderQuizView(); }
+          actionsEl.innerHTML = `
+            <button class="btn btn-secondary btn-sm" onclick="UI.closeQuizBuilder()">← Danh sách Quiz</button>
+            <button class="btn btn-primary btn-sm" onclick="UI.openQuestionModal('${quiz.id}')">+ Thêm câu hỏi</button>
+          `;
+          root.innerHTML = `
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">${escapeHTML(quiz.title)}</div>
+                  <div style="font-size:0.84rem; color:var(--text-muted);">${quiz.questions.length} câu hỏi • Thời gian: ${quiz.timeMinutes} phút</div>
+                </div>
+                <button class="btn btn-success btn-sm" onclick="QuizEngine.startQuiz('${quiz.id}', false)">▶ Làm thử ngay</button>
+              </div>
+              ${quiz.questions.length === 0 ? '<p style="color:var(--text-muted)">Chưa có câu hỏi nào.</p>' : quiz.questions.map((q, idx) => `
+                <div style="padding:14px 0; border-bottom:1px solid var(--border);">
+                  <div style="display:flex; justify-content:space-between; gap:10px; margin-bottom:6px;">
+                    <strong>Câu ${idx + 1}: ${escapeHTML(q.text)}</strong>
+                    <div style="display:flex; gap:6px; flex-shrink:0;">
+                      <button class="btn btn-secondary btn-sm" onclick="UI.openQuestionModal('${quiz.id}', '${q.id}')">Sửa</button>
+                      <button class="btn btn-danger btn-sm" onclick="UI.deleteQuestion('${quiz.id}', '${q.id}')">Xóa</button>
+                    </div>
+                  </div>
+                  <div style="font-size:0.84rem; color:var(--success);">Đáp án đúng: ${String.fromCharCode(65 + q.correctIndex)}. ${escapeHTML(q.options[q.correctIndex])}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          return;
+        }
+
+        // Mode C: Quiz List
+        actionsEl.innerHTML = `<button class="btn btn-primary btn-sm" onclick="UI.openQuizModal()">+ Tạo bộ câu hỏi</button>`;
+        root.innerHTML = `
+          <div class="grid grid-2" style="margin-bottom:22px;">
+            ${state.quizzes.map(q => `
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">${escapeHTML(q.title)}</div>
+                  <span class="badge badge-info">⏱ ${q.timeMinutes} phút</span>
+                </div>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">${escapeHTML(q.desc || '')}</p>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <span style="font-size:0.82rem; color:var(--text-muted);"><strong>${q.questions.length}</strong> câu hỏi</span>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" onclick="QuizEngine.startQuiz('${q.id}', false)">▶ Làm bài</button>
+                    <button class="btn btn-secondary btn-sm" onclick="QuizEngine.startQuiz('${q.id}', true)" title="Trộn thứ tự câu hỏi">🔀 Trộn đề</button>
+                    <button class="btn btn-secondary btn-sm" onclick="UI.openQuizBuilder('${q.id}')">Soạn câu hỏi</button>
+                    <button class="btn btn-danger btn-sm" onclick="UI.deleteQuiz('${q.id}')">🗑</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function openQuizBuilder(id) { quizEditId = id; renderQuizView(); }
+      function closeQuizBuilder() { quizEditId = null; renderQuizView(); }
+
+      function openQuizModal(quizId = null) {
+        const quiz = quizId ? DataStore.getState().quizzes.find(q => q.id === quizId) : null;
+        openModal(
+          quiz ? 'Sửa thông tin bộ đề' : 'Tạo bộ câu hỏi mới',
+          `
+            <div class="form-group"><label class="form-label">Tên bộ câu hỏi</label><input id="m-qz-title" class="input" value="${escapeHTML(quiz?.title || '')}" /></div>
+            <div class="form-group"><label class="form-label">Mô tả</label><textarea id="m-qz-desc" class="textarea">${escapeHTML(quiz?.desc || '')}</textarea></div>
+            <div class="form-group"><label class="form-label">Thời gian làm bài (phút)</label><input id="m-qz-time" type="number" min="1" max="120" class="input" value="${quiz?.timeMinutes || 5}" /></div>
+          `,
+          `
+            <button class="btn btn-secondary" onclick="UI.closeModal()">Hủy</button>
+            <button class="btn btn-primary" onclick="UI.saveQuiz('${quizId || ''}')">Lưu bộ đề</button>
+          `
+        );
+      }
+
+      function saveQuiz(quizId) {
+        const title = document.getElementById('m-qz-title').value.trim();
+        const desc = document.getElementById('m-qz-desc').value.trim();
+        const timeMinutes = Math.max(1, parseInt(document.getElementById('m-qz-time').value, 10) || 5);
+        if (!title) return toast('Vui lòng nhập tên bộ câu hỏi.', 'warning');
+        const list = DataStore.getState().quizzes;
+        if (quizId) {
+          const q = list.find(x => x.id === quizId);
+          if (q) Object.assign(q, { title, desc, timeMinutes });
+        } else {
+          list.push({ id: DataStore.uid('quiz'), title, desc, timeMinutes, questions: [] });
+        }
+        DataStore.save();
+        closeModal();
+        renderQuizView();
+        toast('Đã lưu bộ câu hỏi!', 'success');
+      }
+
+      function deleteQuiz(quizId) {
+        const s = DataStore.getState();
+        s.quizzes = s.quizzes.filter(q => q.id !== quizId);
+        DataStore.save();
+        renderQuizView();
+        toast('Đã xóa bộ câu hỏi.', 'info');
+      }
+
+      function openQuestionModal(quizId, qId = null) {
+        const quiz = DataStore.getState().quizzes.find(q => q.id === quizId);
+        const q = qId ? quiz.questions.find(x => x.id === qId) : null;
+        openModal(
+          q ? 'Sửa câu hỏi' : 'Thêm câu hỏi trắc nghiệm',
+          `
+            <div class="form-group"><label class="form-label">Nội dung câu hỏi</label><textarea id="m-q-text" class="textarea">${escapeHTML(q?.text || '')}</textarea></div>
+            ${[0,1,2,3].map(i => `
+              <div class="form-group">
+                <label class="form-label">Đáp án ${String.fromCharCode(65+i)}</label>
+                <input id="m-q-opt-${i}" class="input" value="${escapeHTML(q?.options[i] || '')}" />
+              </div>
+            `).join('')}
+            <div class="form-group">
+              <label class="form-label">Đáp án đúng</label>
+              <select id="m-q-correct" class="select">
+                ${[0,1,2,3].map(i => `<option value="${i}" ${q?.correctIndex === i ? 'selected' : ''}>Đáp án ${String.fromCharCode(65+i)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Giải thích chi tiết</label><textarea id="m-q-exp" class="textarea">${escapeHTML(q?.explanation || '')}</textarea></div>
+          `,
+          `
+            <button class="btn btn-secondary" onclick="UI.closeModal()">Hủy</button>
+            <button class="btn btn-primary" onclick="UI.saveQuestion('${quizId}', '${qId || ''}')">Lưu câu hỏi</button>
+          `
+        );
+      }
+
+      function saveQuestion(quizId, qId) {
+        const text = document.getElementById('m-q-text').value.trim();
+        const options = [0,1,2,3].map(i => document.getElementById(`m-q-opt-${i}`).value.trim());
+        const correctIndex = parseInt(document.getElementById('m-q-correct').value, 10);
+        const explanation = document.getElementById('m-q-exp').value.trim();
+        if (!text || options.some(o => !o)) return toast('Vui lòng nhập đầy đủ câu hỏi và 4 đáp án.', 'warning');
+        const quiz = DataStore.getState().quizzes.find(q => q.id === quizId);
+        if (qId) {
+          const item = quiz.questions.find(x => x.id === qId);
+          if (item) Object.assign(item, { text, options, correctIndex, explanation });
+        } else {
+          quiz.questions.push({ id: DataStore.uid('q'), text, options, correctIndex, explanation });
+        }
+        DataStore.save();
+        closeModal();
+        renderQuizView();
+        toast('Đã lưu câu hỏi!', 'success');
+      }
+
+      function deleteQuestion(quizId, qId) {
+        const quiz = DataStore.getState().quizzes.find(q => q.id === quizId);
+        quiz.questions = quiz.questions.filter(x => x.id !== qId);
+        DataStore.save();
+        renderQuizView();
+        toast('Đã xóa câu hỏi.', 'info');
+      }
+
+      /* ------------------------------------------------------------------------
+         VIEW 4: MIND MAP DESIGNER
+         ------------------------------------------------------------------------ */
+      function renderMindMapView() {
+        const root = document.getElementById('view-root');
+        const actionsEl = document.getElementById('topbar-actions');
+        const maps = DataStore.getState().mindmaps;
+        const active = MindMapEngine.getActiveMap();
+
+        actionsEl.innerHTML = `
+          <select class="select" style="width:auto; padding:6px 10px;" onchange="MindMapEngine.switchMap(this.value)">
+            ${maps.map(m => `<option value="${m.id}" ${m.id === active.id ? 'selected' : ''}>${escapeHTML(m.title)}</option>`).join('')}
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="UI.openNewMindMapModal()">+ Sơ đồ mới</button>
+        `;
+
+        root.innerHTML = `
+          <div class="mindmap-layout">
+            <div class="mm-toolbar">
+              <button class="btn btn-primary btn-sm" onclick="MindMapEngine.addChildNode()" title="Phím Tab">+ Node con</button>
+              <button class="btn btn-secondary btn-sm" onclick="MindMapEngine.addSiblingNode()" title="Phím Enter">+ Ngang hàng</button>
+              <button class="btn btn-danger btn-sm" onclick="MindMapEngine.deleteSelectedNode()" title="Phím Delete">🗑 Xóa</button>
+              <div class="mm-divider"></div>
+              <button id="mm-connect-btn" class="btn btn-secondary btn-sm" onclick="MindMapEngine.toggleConnectMode()">🔗 Nối nhánh</button>
+              <button class="btn btn-secondary btn-sm" onclick="MindMapEngine.autoLayout()">✨ Tự động xếp</button>
+              <button class="btn btn-ghost btn-sm" onclick="MindMapEngine.undo()" title="Ctrl+Z">↩</button>
+              <button class="btn btn-ghost btn-sm" onclick="MindMapEngine.redo()" title="Ctrl+Y">↪</button>
+              <div class="mm-divider"></div>
+              <div style="display:flex; gap:5px; align-items:center;">
+                ${MindMapEngine.COLORS.map(c => `<button class="mm-color-dot" style="background:${c}" onclick="MindMapEngine.setNodeColor('${c}')" title="Đổi màu node"></button>`).join('')}
+              </div>
+              <div style="margin-left:auto; display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-secondary btn-sm" onclick="MindMapEngine.exportPNG()">🖼 PNG</button>
+                <button class="btn btn-secondary btn-sm" onclick="MindMapEngine.exportSVG()">📐 SVG</button>
+                <button class="btn btn-secondary btn-sm" onclick="MindMapEngine.exportJSON()">⬇ JSON</button>
+                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('mm-import-input').click()">⬆ Nhập</button>
+              </div>
+            </div>
+
+            <div id="mm-canvas-wrap" class="mm-canvas-wrap">
+              <svg id="mm-svg">
+                <g id="mm-viewport">
+                  <g id="mm-edges"></g>
+                  <g id="mm-nodes"></g>
+                </g>
+              </svg>
+              <div class="mm-floating-hint">Nhấp đúp node để sửa • Tab: Thêm con • Enter: Ngang hàng • Delete: Xóa • Kéo nền để di chuyển</div>
+              <div class="mm-zoom-controls">
+                <button class="btn btn-ghost btn-sm" onclick="MindMapEngine.zoom(-0.15)">−</button>
+                <button class="btn btn-ghost btn-sm" onclick="MindMapEngine.fitView()">Fit</button>
+                <button class="btn btn-ghost btn-sm" onclick="MindMapEngine.zoom(0.15)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        MindMapEngine.bindCanvasEvents();
+        MindMapEngine.renderSVG();
+        setTimeout(() => MindMapEngine.fitView(), 20);
+      }
+
+      function openNewMindMapModal() {
+        openModal(
+          'Tạo Sơ đồ Tư duy mới',
+          `<div class="form-group"><label class="form-label">Tên sơ đồ</label><input id="m-mm-title" class="input" placeholder="VD: Kế hoạch dự án 2026" /></div>`,
+          `
+            <button class="btn btn-secondary" onclick="UI.closeModal()">Hủy</button>
+            <button class="btn btn-primary" onclick="UI.createMindMap()">Tạo sơ đồ</button>
+          `
+        );
+      }
+
+      function createMindMap() {
+        const title = document.getElementById('m-mm-title').value.trim();
+        if (!title) return toast('Vui lòng nhập tên sơ đồ.', 'warning');
+        const id = DataStore.uid('mm');
+        DataStore.getState().mindmaps.push({
+          id,
+          title,
+          nodes: [{ id: DataStore.uid('n'), text: title, x: 0, y: 0, parentId: null, color: '#4f46e5' }]
+        });
+        DataStore.save();
+        closeModal();
+        MindMapEngine.switchMap(id);
+        toast('Đã tạo sơ đồ mới!', 'success');
+      }
+
+      return {
+        init,
+        toggleTheme,
+        toggleSidebar,
+        navigate,
+        renderCurrentView,
+        renderFlashcardsView,
+        renderQuizView,
+        renderMindMapView,
+        updateDueBadge,
+        toast,
+        openModal,
+        closeModal,
+        startFlashcardSession,
+        flipFlashcard,
+        rateFlashcard,
+        exitFlashcardSession,
+        openManageDeck,
+        closeManageDeck,
+        openDeckModal,
+        saveDeck,
+        deleteDeck,
+        openCardModal,
+        saveCard,
+        deleteCard,
+        openQuizBuilder,
+        closeQuizBuilder,
+        openQuizModal,
+        saveQuiz,
+        deleteQuiz,
+        openQuestionModal,
+        saveQuestion,
+        deleteQuestion,
+        openNewMindMapModal,
+        createMindMap
+      };
+    })();
+
+    // Khởi chạy ứng dụng
+    window.addEventListener('DOMContentLoaded', () => UI.init());
+  </script>
+</body>
+</html>
